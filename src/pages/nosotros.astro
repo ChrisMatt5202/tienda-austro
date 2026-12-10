@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout title="Nosotros | Tienda Austro">
+  <section class="nosotros-container">
+    <div class="historia">
+      <h1>Nuestra Historia</h1>
+      <p>
+        En <strong>Tienda Austro</strong> conectamos el talento de los talleres artesanales 
+        de Cuenca, Gualaceo, Chordeleg y Sígsig directamente con tu hogar. Cada pieza conserva 
+        técnicas ancestrales transmitidas de generación en generación.
+      </p>
+    </div>
+
+    <h2>¿Por qué elegirnos?</h2>
+    <div class="beneficios-grid">
+      <Beneficio
+        icono="🧶"
+        titulo="100% Hecho a Mano"
+        texto="Cada artículo es elaborado artesanalmente, garantizando piezas únicas y auténticas."
+      />
+      <Beneficio
+        icono="🤝"
+        titulo="Comercio Justo"
+        texto="Trabajamos directamente con familias artesanas del Austro ecuatoriano sin intermediarios."
+      />
+      <Beneficio
+        icono="🚚"
+        titulo="Envíos Seguros"
+        texto="Empacamos cada cerámica, joya y textil con el máximo cuidado hasta la puerta de tu casa."
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nosotros-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  .historia {
+    max-width: 700px;
+    margin-bottom: 3rem;
+  }
+  h1, h2 {
+    color: #2c241e;
+  }
+  .historia p {
+    color: #5c534b;
+    line-height: 1.6;
+    font-size: 1.05rem;
+  }
+  .beneficios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+// Llamado.astro · Llamado a la acción (CTA) al final del inicio
+const {
+  titulo = "¿Buscas una pieza única hecha a mano?",
+  texto = "Explora nuestro catálogo completo con precios transparentes, IVA incluido y envío directo desde los talleres del Austro.",
+  boton = "Ver todo el catálogo",
+  enlace = "/productos",
+} = Astro.props;
+---
+
+<section class="seccion" id="llamado">
+  <div class="caja-llamado">
+    <h2>{titulo}</h2>
+    <p>{texto}</p>
+    <a href={enlace} class="boton">{boton}</a>
+  </div>
+</section>
+
+<style>
+  .caja-llamado {
+    background: var(--oscuro);
+    color: #ffffff;
+    border-radius: var(--radio);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 1.65rem;
+  }
+
+  p {
+    max-width: 580px;
+    margin: 0 auto 24px;
+    color: #e2dad1;
+  }
+</style>
