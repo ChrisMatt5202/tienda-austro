@@ -1,6 +1,6 @@
 ---
 // Sidebar.astro · Barra lateral del catálogo (<aside>)
-// Contenido complementario: categorías, promoción, atención al cliente y rango de precios.
+// Diseño mejorado: indicadores interactivos, degradado artesanal, iconos SVG y chips en móvil.
 import { productos, categorias, crearSlug } from "../data/productos.js";
 
 const listaPrecios = productos.map((p) => p.precio);
@@ -9,111 +9,309 @@ const precioMax = Math.max(...listaPrecios);
 ---
 
 <aside class="lateral" aria-label="Categorías y promociones">
-  <nav class="bloque" aria-label="Categorías">
-    <h2>Categorías</h2>
-    <ul>
+  <!-- Bloque 1: Navegación de categorías -->
+  <nav class="bloque bloque-categorias" aria-label="Categorías">
+    <div class="bloque-cabecera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+      </svg>
+      <h2>Categorías</h2>
+      <span class="total-badge">{categorias.length}</span>
+    </div>
+
+    <ul class="lista-categorias">
       {
-        categorias.map((cat) => (
-          <li>
-            <a href={`#${crearSlug(cat)}`}>
-              {cat}
-              <span class="cuenta">{productos.filter((p) => p.categoria === cat).length}</span>
-            </a>
-          </li>
-        ))
+        categorias.map((cat) => {
+          const cantidad = productos.filter((p) => p.categoria === cat).length;
+          return (
+            <li>
+              <a href={`#${crearSlug(cat)}`}>
+                <span class="nombre-cat">
+                  <span class="punto" aria-hidden="true"></span>
+                  {cat}
+                </span>
+                <span class="cuenta">{cantidad}</span>
+              </a>
+            </li>
+          );
+        })
       }
     </ul>
   </nav>
 
+  <!-- Bloque 2: Promoción destacada -->
   <div class="bloque promo">
-    <h2>Envío gratis</h2>
-    <p>En Cuenca, por compras desde <strong>$50</strong>.</p>
+    <span class="etiqueta-promo">Beneficio local</span>
+    <div class="bloque-cabecera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"></path>
+        <path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"></path>
+        <circle cx="7" cy="18" r="2"></circle>
+        <circle cx="17" cy="18" r="2"></circle>
+      </svg>
+      <h2>Envío gratis</h2>
+    </div>
+    <p>En todo Cuenca por compras desde <strong>$50.00</strong>.</p>
   </div>
 
+  <!-- Bloque 3: Rango de precios -->
   <div class="bloque">
-    <h2>Precios</h2>
-    <p>
-      Desde <strong>${precioMin.toFixed(2)}</strong> hasta{" "}
-      <strong>${precioMax.toFixed(2)}</strong>
-    </p>
+    <div class="bloque-cabecera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+      </svg>
+      <h2>Rango de precios</h2>
+    </div>
+    <div class="rango-precios">
+      <div class="precio-item">
+        <span>Mínimo</span>
+        <strong>${precioMin.toFixed(2)}</strong>
+      </div>
+      <div class="separador-precio" aria-hidden="true"></div>
+      <div class="precio-item">
+        <span>Máximo</span>
+        <strong>${precioMax.toFixed(2)}</strong>
+      </div>
+    </div>
   </div>
 
+  <!-- Bloque 4: Horario de atención -->
   <div class="bloque">
-    <h2>Atención</h2>
-    <p>Lunes a sábado<br />9:00 a 18:00</p>
+    <div class="bloque-cabecera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16 14"></polyline>
+      </svg>
+      <h2>Atención</h2>
+    </div>
+    <p class="horario-dias">Lunes a sábado</p>
+    <p class="horario-horas">9:00 a 18:00 · Hora Ecuador</p>
   </div>
 </aside>
 
 <style>
-  /* position: sticky → la barra lateral se queda visible al bajar */
   .lateral {
     position: sticky;
-    top: 16px;
+    top: 20px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
   }
 
   .bloque {
     background: var(--tarjeta);
     border-radius: var(--radio);
-    padding: 16px 18px;
-    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+    padding: 18px 20px;
+    border: 1px solid rgba(46, 42, 38, 0.08);
+    box-shadow: 0 6px 18px rgba(46, 42, 38, 0.05);
   }
 
-  h2 {
-    font-size: 1.05rem;
-    margin: 0 0 10px;
+  .bloque-categorias {
+    border-top: 4px solid var(--principal);
+  }
+
+  .bloque-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: var(--principal);
+  }
+
+  .bloque-cabecera h2 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--texto);
+    letter-spacing: -0.01em;
+  }
+
+  .total-badge {
+    margin-left: auto;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--suave);
+    background: var(--fondo);
+    border: 1px solid rgba(46, 42, 38, 0.1);
+    padding: 1px 8px;
+    border-radius: 999px;
   }
 
   p {
     margin: 0;
     color: var(--suave);
+    font-size: 0.92rem;
   }
 
-  ul {
+  /* Lista de categorías */
+  .lista-categorias {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
 
-  li a {
+  .lista-categorias li a {
     display: flex;
     justify-content: space-between;
-    padding: 6px 10px;
-    border-radius: 8px;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 10px;
     color: var(--texto);
     text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 500;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
   }
 
-  li a:hover {
+  .nombre-cat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .punto {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--principal);
+    opacity: 0.35;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .lista-categorias li a:hover {
     background: var(--paja);
     color: var(--principal);
+    font-weight: 600;
+    transform: translateX(3px);
+  }
+
+  .lista-categorias li a:hover .punto {
+    opacity: 1;
+    transform: scale(1.25);
   }
 
   .cuenta {
-    background: var(--paja);
-    color: var(--principal);
-    font-size: 0.8rem;
+    background: var(--fondo);
+    color: var(--suave);
+    border: 1px solid rgba(46, 42, 38, 0.08);
+    font-size: 0.78rem;
     font-weight: 700;
-    padding: 0 8px;
+    min-width: 24px;
+    text-align: center;
+    padding: 1px 7px;
     border-radius: 999px;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   }
 
-  .promo {
+  .lista-categorias li a:hover .cuenta {
     background: var(--principal);
+    color: #fff;
+    border-color: var(--principal);
   }
 
-  .promo h2,
+  /* Bloque promocional con degradado cálido */
+  .promo {
+    background: linear-gradient(135deg, #b5482f 0%, #8f3520 100%);
+    border: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .etiqueta-promo {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .promo .bloque-cabecera,
+  .promo .bloque-cabecera h2,
   .promo p,
   .promo strong {
     color: #fff;
   }
 
-  /* En el celular la barra ya no es pegajosa: queda arriba del catálogo */
+  .promo .bloque-cabecera {
+    margin-bottom: 6px;
+  }
+
+  /* Bloque de precios dividido en 2 columnas */
+  .rango-precios {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--fondo);
+    border-radius: 10px;
+    padding: 10px 14px;
+    border: 1px solid rgba(46, 42, 38, 0.06);
+  }
+
+  .precio-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .precio-item span {
+    font-size: 0.75rem;
+    color: var(--suave);
+  }
+
+  .precio-item strong {
+    font-size: 1rem;
+    color: var(--texto);
+  }
+
+  .separador-precio {
+    width: 1px;
+    height: 28px;
+    background: rgba(46, 42, 38, 0.12);
+  }
+
+  /* Horario */
+  .horario-dias {
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 2px;
+  }
+
+  .horario-horas {
+    font-size: 0.85rem;
+  }
+
+  /* Celular: categorías tipo chips horizontales para ahorrar espacio vertical */
   @media (max-width: 800px) {
     .lateral {
       position: static;
+    }
+
+    .lista-categorias {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lista-categorias li a {
+      background: var(--fondo);
+      border: 1px solid rgba(46, 42, 38, 0.1);
+      padding: 6px 12px;
+      border-radius: 999px;
+      gap: 8px;
+    }
+
+    .lista-categorias li a:hover {
+      transform: none;
     }
   }
 </style>
