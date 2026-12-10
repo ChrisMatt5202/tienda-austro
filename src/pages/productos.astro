@@ -28,6 +28,9 @@ import { productos, categorias, crearSlug } from "../data/productos.js";
                   <ProductCard {...producto} />
                 ))}
             </div>
+            <p class="volver">
+              <a href="#">↑ Volver arriba</a>
+            </p>
           </section>
         ))
       }
@@ -38,13 +41,13 @@ import { productos, categorias, crearSlug } from "../data/productos.js";
 <style>
   /* grid-template-areas: dibujamos la página con NOMBRES.
      Fila 1: el título ocupa las dos columnas.
-     Fila 2: barra lateral a la izquierda, contenido a la derecha. */
+     Fila 2: contenido a la izquierda, barra lateral a la derecha (Reto 1). */
   .catalogo {
     display: grid;
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: 1fr 240px;
     grid-template-areas:
-      "titulo  titulo"
-      "lateral principal";
+      "titulo    titulo"
+      "principal lateral";
     gap: 8px 32px;
     align-items: start;
   }
@@ -66,6 +69,22 @@ import { productos, categorias, crearSlug } from "../data/productos.js";
     color: var(--suave);
     margin-top: -8px;
     margin-bottom: 16px;
+  }
+
+  .volver {
+    margin-top: 16px;
+    text-align: right;
+  }
+
+  .volver a {
+    color: var(--principal);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+
+  .volver a:hover {
+    text-decoration: underline;
   }
 
   /* Celular: UNA columna. Solo cambiamos el "dibujo" de las áreas. */

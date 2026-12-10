@@ -1,38 +1,50 @@
 ---
-// Llamado.astro · Llamado a la acción (CTA) al final del inicio
+// Llamado.astro · Sección final del inicio: llamado a la acción
+// Los textos llegan por props, así puedes reutilizarla en otras páginas.
 const {
-  titulo = "¿Buscas una pieza única hecha a mano?",
-  texto = "Explora nuestro catálogo completo con precios transparentes, IVA incluido y envío directo desde los talleres del Austro.",
-  boton = "Ver todo el catálogo",
+  titulo = "¿Buscas un regalo con sabor cuencano?",
+  texto = "Elige una pieza hecha a mano y te la llevamos a tu puerta.",
   enlace = "/productos",
+  boton = "Ir al catálogo",
 } = Astro.props;
 ---
 
-<section class="seccion" id="llamado">
-  <div class="caja-llamado">
+<section class="llamado seccion" id="llamado">
+  <div>
     <h2>{titulo}</h2>
     <p>{texto}</p>
-    <a href={enlace} class="boton">{boton}</a>
   </div>
+  <a class="boton boton-claro" href={enlace}>{boton}</a>
 </section>
 
 <style>
-  .caja-llamado {
-    background: var(--oscuro);
-    color: #ffffff;
+  .llamado {
+    background: var(--principal);
+    color: #fff;
     border-radius: var(--radio);
-    padding: 40px 24px;
-    text-align: center;
+    padding: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
   }
 
   h2 {
-    margin: 0 0 12px;
-    font-size: 1.65rem;
+    margin: 0 0 6px;
   }
 
   p {
-    max-width: 580px;
-    margin: 0 auto 24px;
-    color: #e2dad1;
+    margin: 0;
+  }
+
+  .boton-claro {
+    background: #fff;
+    color: var(--principal);
+  }
+
+  .boton-claro:hover {
+    background: var(--oscuro);
+    color: #fff;
   }
 </style>
