@@ -1,0 +1,140 @@
+---
+// Artesanos.astro · Sección «Nuestros artesanos»
+// Muestra 3 talleres artesanales del Austro desde un arreglo local.
+const talleres = [
+  {
+    nombre: "Taller Tejedoras de Sígsig",
+    ciudad: "Sígsig",
+    especialidad: "Sombreros de paja toquilla tejidos a mano",
+  },
+  {
+    nombre: "Orfebrería Filigrana del Sur",
+    ciudad: "Chordeleg",
+    especialidad: "Joyería fina en plata y oro con hilos entrelazados",
+  },
+  {
+    nombre: "Alfarería Tradicional El Vado",
+    ciudad: "Cuenca",
+    especialidad: "Cerámica utilitaria y decorativa vidriada al horno",
+  },
+];
+---
+
+<section class="seccion caja-artesanos" id="artesanos">
+  <div class="cabecera-artesanos">
+    <span class="pildora">Manos del Austro</span>
+    <h2>Nuestros artesanos</h2>
+    <p>Conoce los talleres familiares que dan vida a cada pieza de nuestra tienda.</p>
+  </div>
+
+  <div class="grilla-talleres">
+    {
+      talleres.map((taller) => (
+        <article class="tarjeta-taller">
+          <div class="top-taller">
+            <span class="ciudad-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              {taller.ciudad}
+            </span>
+          </div>
+          <h3>{taller.nombre}</h3>
+          <p class="especialidad">{taller.especialidad}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .caja-artesanos {
+    background: var(--tarjeta);
+    border: 1px solid rgba(46, 42, 38, 0.1);
+    border-radius: 18px;
+    padding: 32px 28px;
+    box-shadow: 0 6px 18px rgba(46, 42, 38, 0.04);
+  }
+
+  .cabecera-artesanos {
+    margin-bottom: 24px;
+  }
+
+  .pildora {
+    display: inline-block;
+    background: var(--paja);
+    color: var(--principal);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+  }
+
+  .cabecera-artesanos p {
+    margin: 0;
+    color: var(--suave);
+    font-size: 0.95rem;
+  }
+
+  .grilla-talleres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .tarjeta-taller {
+    background: var(--fondo);
+    border: 1px solid rgba(46, 42, 38, 0.1);
+    border-top: 4px solid var(--principal);
+    border-radius: var(--radio);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .tarjeta-taller:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(46, 42, 38, 0.08);
+  }
+
+  .ciudad-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--paja);
+    color: var(--principal);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--texto);
+  }
+
+  .especialidad {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--suave);
+  }
+
+  @media (max-width: 850px) {
+    .grilla-talleres {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

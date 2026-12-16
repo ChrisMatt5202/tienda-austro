@@ -1,0 +1,83 @@
+---
+const { nombre, categoria, precio, imagen } = Astro.props;
+---
+
+<article class="tarjeta-producto" data-categoria={categoria} data-precio={precio} data-nombre={nombre.toLowerCase()}>
+  <div class="img-box">
+    <img src={imagen} alt={nombre} width="400" height="300" loading="lazy" />
+  </div>
+  <div class="info">
+    <h3>{nombre}</h3>
+    <p class="precio">${Number(precio).toFixed(2)}</p>
+    <button type="button" class="btn-carrito">Añadir al carrito</button>
+  </div>
+</article>
+
+<style>
+  .tarjeta-producto {
+    display: flex;
+    flex-direction: column;
+    background: var(--tarjeta);
+    border-radius: var(--radio);
+    border: 1px solid rgba(46, 42, 38, 0.12);
+    padding: 14px;
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .tarjeta-producto:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(46, 42, 38, 0.1);
+  }
+
+  .img-box {
+    background: var(--fondo);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .img-box img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 0 0 4px;
+    color: var(--texto);
+  }
+
+  .precio {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--principal);
+    margin: 0 0 14px;
+  }
+
+  .btn-carrito {
+    margin-top: auto;
+    width: 100%;
+    background: var(--principal);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-carrito:hover {
+    background: var(--oscuro);
+  }
+</style>

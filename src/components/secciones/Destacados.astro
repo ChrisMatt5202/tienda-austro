@@ -1,0 +1,46 @@
+---
+import ProductCard from "../ProductCard.astro";
+import { productos } from "../../data/productos.js";
+
+const destacados = productos.slice(0, 4);
+---
+
+<section class="seccion caja-destacados" id="destacados">
+  <h2>Productos Destacados</h2>
+  <div class="grilla-4">
+    {destacados.map((producto) => <ProductCard {...producto} />)}
+  </div>
+</section>
+
+<style>
+  .caja-destacados {
+    background: var(--tarjeta);
+    border: 1px solid rgba(46, 42, 38, 0.1);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 6px 18px rgba(46, 42, 38, 0.04);
+  }
+
+  h2 {
+    margin: 0 0 20px;
+    font-size: 1.45rem;
+  }
+
+  .grilla-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 960px) {
+    .grilla-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 540px) {
+    .grilla-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

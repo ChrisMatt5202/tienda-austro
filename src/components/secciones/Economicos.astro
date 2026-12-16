@@ -1,0 +1,17 @@
+---
+// Economicos.astro · Los 3 productos más económicos del catálogo (Reto 4)
+import ProductCard from "../ProductCard.astro";
+import { productos } from "../../data/productos.js";
+
+// [...productos] crea una copia para no alterar el orden original del arreglo
+const masEconomicos = [...productos]
+  .sort((a, b) => a.precio - b.precio)
+  .slice(0, 3);
+---
+
+<section class="seccion" id="economicos">
+  <h2>Lo más económico</h2>
+  <div class="grilla">
+    {masEconomicos.map((producto) => <ProductCard {...producto} />)}
+  </div>
+</section>

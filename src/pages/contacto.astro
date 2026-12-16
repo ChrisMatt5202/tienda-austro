@@ -1,0 +1,337 @@
+---
+// contacto.astro · Página de contacto → ruta "/contacto"
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout titulo="Contacto" descripcion="Escríbenos o visítanos en Tienda Austro">
+  <div class="contacto-layout">
+    <header class="titulo-contacto">
+      <h1>Contacto</h1>
+      <p>Estamos en Cuenca listos para ayudarte con tus pedidos y consultas.</p>
+    </header>
+
+    <!-- Columna principal: 2 <section>, cada una con su <h2> -->
+    <div class="principal">
+      <section class="bloque-seccion" id="escribenos">
+        <h2>Escríbenos</h2>
+        <form class="form-contacto" id="form-contacto">
+          <div class="fila-dos">
+            <input type="text" name="nombre" placeholder="Nombre completo" required />
+            <input type="email" name="correo" placeholder="Correo electrónico" required />
+          </div>
+
+          <input type="text" name="asunto" placeholder="Asunto" required />
+
+          <textarea name="mensaje" rows="5" placeholder="Mensaje" required></textarea>
+
+          <button type="submit" class="boton-enviar">Enviar Mensaje</button>
+          <p class="confirmacion" id="msg-confirmacion" hidden>
+            ¡Mensaje enviado! Te responderemos a la brevedad.
+          </p>
+        </form>
+      </section>
+
+      <section class="bloque-seccion" id="preguntas-frecuentes">
+        <h2>Preguntas Frecuentes</h2>
+        <div class="acordeon">
+          <details>
+            <summary>¿Cuáles son los horarios de atención?</summary>
+            <p>Atendemos de lunes a sábado de 9:00 a 18:00 en nuestro local de Cuenca y por canales digitales.</p>
+          </details>
+
+          <details>
+            <summary>¿Hacen envíos fuera de la región?</summary>
+            <p>Sí, realizamos envíos seguros a todo el Ecuador mediante courier certificado con entrega de 24 a 48 horas.</p>
+          </details>
+
+          <details>
+            <summary>¿Qué pasa si el pedido llega incompleto?</summary>
+            <p>Contáctanos dentro de las primeras 48 horas con tu número de orden y repondremos cualquier pieza faltante sin costo adicional.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- Barra lateral (<aside>) -->
+    <aside class="lateral" aria-label="Información de contacto">
+      <div class="tarjeta-aside">
+        <h2>Horarios de atención</h2>
+        <p><strong>Lunes a viernes:</strong> 9:00 – 18:00</p>
+        <p><strong>Sábados:</strong> 9:30 – 14:00</p>
+      </div>
+
+      <div class="tarjeta-aside">
+        <h2>Ubicación</h2>
+        <p>Calle Larga y Luis Cordero</p>
+        <p>Centro Histórico, Cuenca - Ecuador</p>
+        <div class="mapa-placeholder">
+          <iframe
+            title="Mapa de ubicación Tienda Austro en Cuenca"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-79.0085%2C-2.9025%2C-79.0005%2C-2.8965&layer=mapnik"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="tarjeta-aside">
+        <h2>Redes Sociales</h2>
+        <ul class="lista-redes">
+          <li>
+            <a href="#facebook">
+              <span class="badge-red" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                </svg>
+              </span>
+              <span>@Tienda_Austro</span>
+            </a>
+          </li>
+          <li>
+            <a href="#instagram">
+              <span class="badge-red" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </span>
+              <span>@Tienda_Austro</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</Layout>
+
+<script>
+  const form = document.getElementById("form-contacto") as HTMLFormElement | null;
+  const msg = document.getElementById("msg-confirmacion");
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (msg) msg.hidden = false;
+    form.reset();
+  });
+</script>
+
+<style>
+  /* Maquetación con grid-template-areas */
+  .contacto-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-areas:
+      "titulo    titulo"
+      "principal lateral";
+    gap: 20px 28px;
+    align-items: start;
+  }
+
+  .titulo-contacto {
+    grid-area: titulo;
+  }
+
+  .titulo-contacto h1 {
+    margin: 0 0 4px;
+    font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+  }
+
+  .titulo-contacto p {
+    margin: 0;
+    color: var(--suave);
+  }
+
+  .principal {
+    grid-area: principal;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .lateral {
+    grid-area: lateral;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .bloque-seccion,
+  .tarjeta-aside {
+    background: var(--tarjeta);
+    border: 1px solid rgba(46, 42, 38, 0.12);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 6px 18px rgba(46, 42, 38, 0.04);
+  }
+
+  .bloque-seccion h2 {
+    margin: 0 0 18px;
+    font-size: 1.4rem;
+  }
+
+  .tarjeta-aside h2 {
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+  }
+
+  .tarjeta-aside p {
+    margin: 0 0 6px;
+    font-size: 0.92rem;
+    color: var(--suave);
+  }
+
+  .form-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .fila-dos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(46, 42, 38, 0.2);
+    background: var(--fondo);
+    color: var(--texto);
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--principal);
+    background: #fff;
+  }
+
+  .boton-enviar {
+    align-self: flex-start;
+    background: var(--oscuro);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 24px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .boton-enviar:hover {
+    background: var(--principal);
+  }
+
+  .confirmacion {
+    margin: 0;
+    color: #1f5e24;
+    background: #eef7ee;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .acordeon {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  details {
+    background: var(--fondo);
+    border: 1px solid rgba(46, 42, 38, 0.14);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+
+  summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--texto);
+  }
+
+  details p {
+    margin: 10px 0 0;
+    font-size: 0.92rem;
+    color: var(--suave);
+  }
+
+  .mapa-placeholder {
+    margin-top: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(46, 42, 38, 0.15);
+    height: 150px;
+  }
+
+  .mapa-placeholder iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  .lista-redes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .lista-redes a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--texto);
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: color 0.2s ease;
+  }
+
+  .lista-redes a:hover {
+    color: var(--principal);
+  }
+
+  .badge-red {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--oscuro);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    transition: background-color 0.2s ease;
+  }
+
+  .lista-redes a:hover .badge-red {
+    background: var(--principal);
+  }
+
+  /* Celular: 1 sola columna con grid-template-areas y sin scroll horizontal */
+  @media (max-width: 850px) {
+    .contacto-layout {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "titulo"
+        "principal"
+        "lateral";
+    }
+
+    .fila-dos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
