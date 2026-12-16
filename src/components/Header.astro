@@ -1,12 +1,8 @@
 ---
-const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
+// Header.astro · Encabezado con menú centralizado y botón desplegable para celular
+import { menuPrincipal, esActivo } from "../data/navegacion.js";
 
-const enlaces = [
-  { texto: "Inicio", href: "/" },
-  { texto: "Catálogo", href: "/productos" },
-  { texto: "Nosotros", href: "/nosotros" },
-  { texto: "Contacto", href: "/contacto" },
-];
+const rutaActual = Astro.url.pathname;
 ---
 
 <header class="encabezado">
@@ -44,12 +40,29 @@ const enlaces = [
   </div>
 
   <nav class="barra-nav" aria-label="Navegación principal">
-    <div class="contenedor-header">
-      <ul class="menu">
+    <div class="contenedor-header nav-contenedor">
+      <button
+        type="button"
+        class="boton-menu"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span>Menú</span>
+      </button>
+
+      <ul class="menu" id="menu-principal">
         {
-          enlaces.map((enlace) => (
+          menuPrincipal.map((enlace) => (
             <li>
-              <a href={enlace.href} class={rutaActual === enlace.href ? "activo" : ""}>
+              <a
+                href={enlace.href}
+                class={esActivo(enlace.href, rutaActual) ? "activo" : ""}
+              >
                 {enlace.texto}
               </a>
             </li>
@@ -59,6 +72,17 @@ const enlaces = [
     </div>
   </nav>
 </header>
+
+<script>
+  const boton = document.querySelector(".boton-menu");
+  const menu = document.querySelector("#menu-principal");
+
+  boton?.addEventListener("click", () => {
+    const abierto = boton.getAttribute("aria-expanded") === "true";
+    boton.setAttribute("aria-expanded", String(!abierto));
+    menu?.classList.toggle("abierto", !abierto);
+  });
+</script>
 
 <style>
   .encabezado {
@@ -145,6 +169,21 @@ const enlaces = [
     padding: 8px 0;
   }
 
+  .boton-menu {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
   .menu {
     list-style: none;
     margin: 0;
@@ -174,14 +213,32 @@ const enlaces = [
     color: #fff;
   }
 
+  /* Celular: aparece el botón «Menú» y el ul se oculta hasta que tenga la clase .abierto */
   @media (max-width: 650px) {
     .buscador {
       order: 3;
       max-width: 100%;
       flex-basis: 100%;
     }
+
+    .boton-menu {
+      display: inline-flex;
+    }
+
     .menu {
-      justify-content: center;
+      display: none;
+      flex-direction: column;
+      margin-top: 10px;
+      gap: 4px;
+    }
+
+    .menu.abierto {
+      display: flex;
+    }
+
+    .menu a {
+      display: block;
+      padding: 10px 14px;
     }
   }
 </style>

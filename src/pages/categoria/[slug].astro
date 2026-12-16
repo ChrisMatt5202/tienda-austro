@@ -1,0 +1,276 @@
+---
+// categoria/[slug].astro · UNA plantilla → UNA página por categoría
+// Mismo diseño de barra lateral que /productos
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { productos, categorias, crearSlug } from "../../data/productos.js";
+
+export function getStaticPaths() {
+  return categorias.map((categoria) => ({
+    params: { slug: crearSlug(categoria) },
+    props: { categoria },
+  }));
+}
+
+const { categoria } = Astro.props;
+const deEsta = productos.filter((p) => p.categoria === categoria);
+const maxPrecio = Math.ceil(Math.max(...deEsta.map((p) => p.precio)));
+---
+
+<Layout
+  titulo={categoria}
+  descripcion={`Productos artesanales en la categoría ${categoria}`}
+>
+  <Migas
+    pasos={[
+      { texto: "Inicio", href: "/" },
+      { texto: "Productos", href: "/productos" },
+      { texto: categoria },
+    ]}
+  />
+
+  <div class="catalogo-layout">
+    <!-- Barra lateral izquierda (idéntica a /productos) -->
+    <aside class="filtros" aria-label="Filtros de catálogo">
+      <div class="grupo-filtro">
+        <h2>Categoría</h2>
+        <ul class="lista-categorias">
+          <li>
+            <a href="/productos">Todas</a>
+          </li>
+          {
+            categorias.map((cat) => (
+              <li>
+                <a
+                  href={`/categoria/${crearSlug(cat)}`}
+                  class={cat === categoria ? "activa" : ""}
+                >
+                  {cat}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="grupo-filtro">
+        <h2>Rango de precio</h2>
+        <input
+          type="range"
+          id="filtro-precio"
+          min="0"
+          max={maxPrecio}
+          value={maxPrecio}
+          step="1"
+        />
+        <div class="valores-precio">
+          <span>$0</span>
+          <strong id="precio-actual">Hasta ${maxPrecio}</strong>
+        </div>
+      </div>
+
+      <div class="grupo-filtro">
+        <h2>Ordenar por:</h2>
+        <ul class="lista-radios">
+          <li>
+            <label>
+              <input type="radio" name="orden" value="popularidad" checked />
+              <span>Popularidad</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="radio" name="orden" value="menor-precio" />
+              <span>Menor precio</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Sección principal derecha -->
+    <section class="panel-productos">
+      <h1 id="titulo-resultados" data-categoria={categoria}>
+        {categoria} ({deEsta.length} {deEsta.length === 1 ? "resultado" : "resultados"})
+      </h1>
+      <div class="grilla-3" id="contenedor-productos">
+        {deEsta.map((producto) => <ProductCard {...producto} />)}
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const rangoPrecio = document.getElementById("filtro-precio") as HTMLInputElement | null;
+  const textoPrecio = document.getElementById("precio-actual");
+  const radiosOrden = document.querySelectorAll<HTMLInputElement>('input[name="orden"]');
+  const contenedor = document.getElementById("contenedor-productos");
+  const tituloResultados = document.getElementById("titulo-resultados");
+  const nombreCategoria = tituloResultados?.dataset.categoria || "";
+
+  const tarjetasOriginales = contenedor
+    ? Array.from(contenedor.querySelectorAll<HTMLElement>(".tarjeta-producto"))
+    : [];
+
+  function actualizarCatalogo() {
+    if (!contenedor || !rangoPrecio) return;
+
+    const limitePrecio = Number(rangoPrecio.value);
+    if (textoPrecio) textoPrecio.textContent = `Hasta $${limitePrecio}`;
+
+    const ordenSeleccionado =
+      Array.from(radiosOrden).find((r) => r.checked)?.value || "popularidad";
+
+    let visibles = tarjetasOriginales.filter((card) => {
+      const precio = Number(card.dataset.precio || 0);
+      return precio <= limitePrecio;
+    });
+
+    if (ordenSeleccionado === "menor-precio") {
+      visibles.sort(
+        (a, b) => Number(a.dataset.precio || 0) - Number(b.dataset.precio || 0)
+      );
+    }
+
+    contenedor.innerHTML = "";
+    visibles.forEach((card) => contenedor.appendChild(card));
+
+    if (tituloResultados) {
+      const palabra = visibles.length === 1 ? "resultado" : "resultados";
+      tituloResultados.textContent = `${nombreCategoria} (${visibles.length} ${palabra})`;
+    }
+  }
+
+  rangoPrecio?.addEventListener("input", actualizarCatalogo);
+  radiosOrden.forEach((r) => r.addEventListener("change", actualizarCatalogo));
+</script>
+
+<style>
+  .catalogo-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .filtros {
+    position: sticky;
+    top: 20px;
+    background: var(--tarjeta);
+    border: 1px solid rgba(46, 42, 38, 0.12);
+    border-radius: 16px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    box-shadow: 0 6px 18px rgba(46, 42, 38, 0.04);
+  }
+
+  .grupo-filtro h2 {
+    font-size: 1.05rem;
+    margin: 0 0 12px;
+  }
+
+  .lista-categorias,
+  .lista-radios {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .lista-categorias a {
+    display: block;
+    padding: 7px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.94rem;
+    color: var(--texto);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .lista-categorias a:hover {
+    background: rgba(184, 80, 48, 0.1);
+    color: var(--principal);
+  }
+
+  .lista-categorias a.activa {
+    background: var(--principal);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 0.94rem;
+    color: var(--texto);
+  }
+
+  input[type="radio"] {
+    accent-color: var(--principal);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--principal);
+    cursor: pointer;
+  }
+
+  .valores-precio {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--suave);
+    margin-top: 6px;
+  }
+
+  .panel-productos {
+    background: var(--tarjeta);
+    border: 1px solid rgba(46, 42, 38, 0.12);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 6px 18px rgba(46, 42, 38, 0.04);
+  }
+
+  .panel-productos h1 {
+    font-size: 1.45rem;
+    margin: 0 0 20px;
+  }
+
+  .grilla-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 980px) {
+    .grilla-3 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 780px) {
+    .catalogo-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .filtros {
+      position: static;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .grilla-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

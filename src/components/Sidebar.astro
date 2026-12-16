@@ -3,6 +3,12 @@
 // Diseño mejorado: indicadores interactivos, degradado artesanal, iconos SVG y chips en móvil.
 import { productos, categorias, crearSlug } from "../data/productos.js";
 
+interface Props {
+  activa?: string;
+}
+
+const { activa = "" } = Astro.props;
+
 const listaPrecios = productos.map((p) => p.precio);
 const precioMin = Math.min(...listaPrecios);
 const precioMax = Math.max(...listaPrecios);
@@ -23,12 +29,24 @@ const precioMax = Math.max(...listaPrecios);
     </div>
 
     <ul class="lista-categorias">
+      <li>
+        <a href="/productos" class={!activa ? "activa" : ""}>
+          <span class="nombre-cat">
+            <span class="punto" aria-hidden="true"></span>
+            Todas
+          </span>
+          <span class="cuenta">{productos.length}</span>
+        </a>
+      </li>
       {
         categorias.map((cat) => {
           const cantidad = productos.filter((p) => p.categoria === cat).length;
           return (
             <li>
-              <a href={`#${crearSlug(cat)}`}>
+              <a
+                href={`/categoria/${crearSlug(cat)}`}
+                class={activa === cat ? "activa" : ""}
+              >
                 <span class="nombre-cat">
                   <span class="punto" aria-hidden="true"></span>
                   {cat}
@@ -215,6 +233,24 @@ const precioMax = Math.max(...listaPrecios);
     border-color: var(--principal);
   }
 
+  /* Estado activo (categoría actual) */
+  .lista-categorias li a.activa {
+    background: var(--principal);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .lista-categorias li a.activa .punto {
+    background: #fff;
+    opacity: 1;
+  }
+
+  .lista-categorias li a.activa .cuenta {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+    border-color: transparent;
+  }
+
   /* Bloque promocional con degradado cálido */
   .promo {
     background: linear-gradient(135deg, #b5482f 0%, #8f3520 100%);
@@ -308,6 +344,12 @@ const precioMax = Math.max(...listaPrecios);
       padding: 6px 12px;
       border-radius: 999px;
       gap: 8px;
+    }
+
+    .lista-categorias li a.activa {
+      background: var(--principal);
+      color: #fff;
+      border-color: var(--principal);
     }
 
     .lista-categorias li a:hover {

@@ -1,7 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
-  <rect width="200" height="160" fill="#f5e6e0" />
-  <polygon points="100,25 45,125 155,125" fill="#9e3b24" />
-  <polygon points="100,25 88,45 112,45" fill="#f5e6e0" />
-  <line x1="65" y1="90" x2="135" y2="90" stroke="#e09f3e" stroke-width="5" />
-  <line x1="55" y1="108" x2="145" y2="108" stroke="#e09f3e" stroke-width="5" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" width="100%" height="100%">
+  
+  <rect width="240" height="190" fill="#F4E6E1" />
+
+  
+  <path d="M 96 42 Q 120 48 144 42 L 136 62 L 104 62 Z" fill="#6E2814" />
+
+  
+  <path d="M 96 42 
+           C 76 46, 56 85, 42 135 
+           L 198 135 
+           C 184 85, 164 46, 144 42 
+           L 134 45 
+           L 120 68 
+           L 106 45 Z" fill="#9E3B20" />
+
+  
+  <path d="M 55 103 L 185 103 L 188 111 L 52 111 Z" fill="#DDA033" />
+  <path d="M 47 120 L 193 120 L 196 127 L 44 127 Z" fill="#DDA033" />
+
+  
+  <g fill="#F4E6E1">
+    <circle cx="88" cy="115.5" r="2" />
+    <circle cx="104" cy="115.5" r="2" />
+    <circle cx="120" cy="115.5" r="2" />
+    <circle cx="136" cy="115.5" r="2" />
+    <circle cx="152" cy="115.5" r="2" />
+  </g>
+
+  
+  <path d="M 106 45 L 120 68 L 134 45" fill="none" stroke="#DDA033" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <g stroke="#9E3B20" stroke-width="2.5" stroke-linecap="round">
+    <line x1="50" y1="135" x2="50" y2="147" />
+    <line x1="60" y1="135" x2="60" y2="147" />
+    <line x1="70" y1="135" x2="70" y2="147" />
+    <line x1="80" y1="135" x2="80" y2="147" />
+    <line x1="90" y1="135" x2="90" y2="147" />
+    <line x1="100" y1="135" x2="100" y2="147" />
+    <line x1="110" y1="135" x2="110" y2="147" />
+    <line x1="120" y1="135" x2="120" y2="147" />
+    <line x1="130" y1="135" x2="130" y2="147" />
+    <line x1="140" y1="135" x2="140" y2="147" />
+    <line x1="150" y1="135" x2="150" y2="147" />
+    <line x1="160" y1="135" x2="160" y2="147" />
+    <line x1="170" y1="135" x2="170" y2="147" />
+    <line x1="180" y1="135" x2="180" y2="147" />
+    <line x1="190" y1="135" x2="190" y2="147" />
+  </g>
 </svg>

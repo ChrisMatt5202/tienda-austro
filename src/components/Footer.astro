@@ -1,23 +1,48 @@
 ---
+// Footer.astro · Pie de página en 3 columnas con Grid auto-fit
+import { menuPrincipal } from "../data/navegacion.js";
+import { categorias, crearSlug } from "../data/productos.js";
 ---
 
 <footer class="pie">
   <div class="contenedor-footer">
+    <!-- Columna 1: Tienda (lee menuPrincipal) -->
     <div class="col">
-      <p class="lema">Tradición y sabor del Austro.</p>
-      <p class="copy">© 2026 Tienda Austro. Todos los derechos reservados.</p>
-    </div>
-
-    <div class="col">
-      <h3>Contacto y soporte</h3>
-      <ul>
-        <li>Teléfono: 096 297 2742</li>
-        <li>Email: info@tiendaaustro.com</li>
+      <h3>Tienda</h3>
+      <ul class="lista-enlaces">
+        {
+          menuPrincipal.map((item) => (
+            <li>
+              <a href={item.href}>{item.texto}</a>
+            </li>
+          ))
+        }
       </ul>
     </div>
 
+    <!-- Columna 2: Categorías (dinámicas) -->
     <div class="col">
-      <h3>Síguenos</h3>
+      <h3>Categorías</h3>
+      <ul class="lista-enlaces">
+        {
+          categorias.map((cat) => (
+            <li>
+              <a href={`/categoria/${crearSlug(cat)}`}>{cat}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Columna 3: Datos de la tienda, redes y pagos -->
+    <div class="col">
+      <h3>Contacto y soporte</h3>
+      <p class="lema">Tradición y sabor del Austro.</p>
+      <ul class="datos-contacto">
+        <li>Teléfono: 096 297 2742</li>
+        <li>Email: info@tiendaaustro.com</li>
+      </ul>
+
       <div class="redes">
         <!-- Facebook -->
         <a href="#facebook" aria-label="Facebook">
@@ -42,10 +67,7 @@
           </svg>
         </a>
       </div>
-    </div>
 
-    <div class="col">
-      <h3>Métodos de pago</h3>
       <div class="pagos">
         <!-- Tarjeta -->
         <span>
@@ -79,13 +101,17 @@
       </div>
     </div>
   </div>
+
+  <div class="pie-base">
+    <p class="copy">© 2026 Tienda Austro. Todos los derechos reservados.</p>
+  </div>
 </footer>
 
 <style>
   .pie {
     background: var(--oscuro);
     color: #e6dfd7;
-    padding: 32px 20px;
+    padding: 36px 20px 24px;
     font-size: 0.88rem;
   }
 
@@ -93,14 +119,14 @@
     max-width: 1140px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
   }
 
   h3 {
     color: #fff;
-    font-size: 0.95rem;
-    margin: 0 0 10px;
+    font-size: 0.98rem;
+    margin: 0 0 12px;
   }
 
   p {
@@ -112,18 +138,28 @@
     color: #fff;
   }
 
-  .copy {
-    color: #b5aba2;
-    font-size: 0.82rem;
-  }
-
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
+  }
+
+  .lista-enlaces a {
+    color: #e6dfd7;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .lista-enlaces a:hover {
+    color: var(--principal);
+    text-decoration: underline;
+  }
+
+  .datos-contacto {
+    margin-bottom: 14px;
   }
 
   .redes,
@@ -131,6 +167,7 @@
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
+    margin-bottom: 12px;
   }
 
   .redes a {
@@ -160,5 +197,19 @@
     border-radius: 8px;
     font-size: 0.82rem;
     font-weight: 600;
+  }
+
+  .pie-base {
+    max-width: 1140px;
+    margin: 24px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+  }
+
+  .copy {
+    color: #b5aba2;
+    font-size: 0.82rem;
+    margin: 0;
   }
 </style>

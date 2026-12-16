@@ -1,25 +1,28 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
 import ProductCard from "../components/ProductCard.astro";
-import { productos, categorias } from "../data/productos.js";
+import { productos, categorias, crearSlug } from "../data/productos.js";
 
 const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
 ---
 
 <Layout titulo="Catálogo" descripcion="Todos los productos artesanales de Tienda Austro">
+  <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Productos" }]} />
+
   <div class="catalogo-layout">
     <!-- Barra lateral izquierda (<aside>) -->
     <aside class="filtros" aria-label="Filtros de catálogo">
       <div class="grupo-filtro">
         <h2>Categoría</h2>
-        <ul class="lista-checks">
+        <ul class="lista-categorias">
+          <li>
+            <a href="/productos" class="activa">Todas</a>
+          </li>
           {
             categorias.map((cat) => (
               <li>
-                <label>
-                  <input type="checkbox" name="categoria" value={cat} checked />
-                  <span>{cat}</span>
-                </label>
+                <a href={`/categoria/${crearSlug(cat)}`}>{cat}</a>
               </li>
             ))
           }
@@ -72,7 +75,6 @@ const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
 </Layout>
 
 <script>
-  const checkboxes = document.querySelectorAll<HTMLInputElement>('input[name="categoria"]');
   const rangoPrecio = document.getElementById("filtro-precio") as HTMLInputElement | null;
   const textoPrecio = document.getElementById("precio-actual");
   const radiosOrden = document.querySelectorAll<HTMLInputElement>('input[name="orden"]');
@@ -89,10 +91,6 @@ const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
   function actualizarCatalogo() {
     if (!contenedor || !rangoPrecio) return;
 
-    const seleccionadas = Array.from(checkboxes)
-      .filter((cb) => cb.checked)
-      .map((cb) => cb.value);
-
     const limitePrecio = Number(rangoPrecio.value);
     if (textoPrecio) textoPrecio.textContent = `Hasta $${limitePrecio}`;
 
@@ -100,15 +98,13 @@ const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
       Array.from(radiosOrden).find((r) => r.checked)?.value || "popularidad";
 
     let visibles = tarjetasOriginales.filter((card) => {
-      const cat = card.dataset.categoria || "";
       const precio = Number(card.dataset.precio || 0);
       const nombre = card.dataset.nombre || "";
 
-      const cumpleCat = seleccionadas.includes(cat);
       const cumplePrecio = precio <= limitePrecio;
       const cumpleBusqueda = !busquedaInicial || nombre.includes(busquedaInicial);
 
-      return cumpleCat && cumplePrecio && cumpleBusqueda;
+      return cumplePrecio && cumpleBusqueda;
     });
 
     if (ordenSeleccionado === "menor-precio") {
@@ -125,7 +121,6 @@ const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
     }
   }
 
-  checkboxes.forEach((cb) => cb.addEventListener("change", actualizarCatalogo));
   rangoPrecio?.addEventListener("input", actualizarCatalogo);
   radiosOrden.forEach((r) => r.addEventListener("change", actualizarCatalogo));
 
@@ -158,14 +153,35 @@ const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
     margin: 0 0 12px;
   }
 
-  .lista-checks,
+  .lista-categorias,
   .lista-radios {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
+  }
+
+  .lista-categorias a {
+    display: block;
+    padding: 7px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.94rem;
+    color: var(--texto);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .lista-categorias a:hover {
+    background: rgba(184, 80, 48, 0.1);
+    color: var(--principal);
+  }
+
+  .lista-categorias a.activa {
+    background: var(--principal);
+    color: #fff;
+    font-weight: 600;
   }
 
   label {
@@ -177,7 +193,6 @@ const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
     color: var(--texto);
   }
 
-  input[type="checkbox"],
   input[type="radio"] {
     accent-color: var(--principal);
     width: 16px;

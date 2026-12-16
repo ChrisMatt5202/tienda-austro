@@ -1,5 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
-  <rect width="200" height="160" fill="#e6ece8" />
-  <ellipse cx="100" cy="80" rx="45" ry="25" fill="none" stroke="#7a4424" stroke-width="14" />
-  <rect x="85" y="92" width="24" height="22" rx="3" fill="none" stroke="#d4af37" stroke-width="5" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" width="100%" height="100%">
+  
+  <rect width="240" height="190" fill="#E6EAE6" />
+
+  
+  <path d="M 52 94 C 52 54, 188 54, 188 94 L 188 114 C 188 76, 52 76, 52 114 Z" fill="#4A2713" />
+
+  
+  <path d="M 56 91 C 62 59, 178 59, 184 91" fill="none" stroke="#8C532B" stroke-width="1.2" stroke-dasharray="3 3" />
+
+  
+  <path d="M 52 94 C 52 132, 188 132, 188 94 L 188 116 C 188 154, 52 154, 52 116 Z" fill="#7A421D" />
+
+  
+  <path d="M 55 99 C 60 133, 180 133, 185 99" fill="none" stroke="#B56E38" stroke-width="1.2" stroke-dasharray="3 2.5" />
+  <path d="M 55 113 C 60 147, 180 147, 185 113" fill="none" stroke="#B56E38" stroke-width="1.2" stroke-dasharray="3 2.5" />
+
+  
+  <g fill="#572D12" opacity="0.7">
+    <circle cx="66" cy="112" r="2.2" />
+    <circle cx="77" cy="118" r="2.5" />
+    <circle cx="89" cy="122" r="2.2" />
+    <circle cx="174" cy="112" r="2.2" />
+  </g>
+
+  
+  <path d="M 122 121 L 166 116 C 172 115, 176 119, 176 124 C 176 129, 172 134, 166 135 L 122 140 Z" fill="#8C4D23" />
+  
+  <path d="M 124 124 L 165 119 C 169 119, 172 121, 172 124 C 172 128, 169 131, 165 131 L 124 136" fill="none" stroke="#C47B43" stroke-width="1.1" stroke-dasharray="2.5 2" />
+  <circle cx="148" cy="126.5" r="2" fill="#3D1F0D" />
+  <circle cx="157" cy="125.5" r="2" fill="#3D1F0D" />
+  <circle cx="166" cy="124.5" r="2" fill="#3D1F0D" />
+
+  
+  <rect x="131" y="117" width="9" height="25" rx="2.5" transform="rotate(-5 135 129)" fill="#633415" stroke="#4A2713" stroke-width="1" />
+
+  
+  <rect x="97" y="116" width="29" height="28" rx="5" fill="none" stroke="#D49B2A" stroke-width="5.5" />
+  
+  <path d="M 101 116 L 121 116" stroke="#ECC159" stroke-width="1.8" stroke-linecap="round" />
+  
+  <line x1="97" y1="130" x2="114" y2="130" stroke="#B8821E" stroke-width="3.2" stroke-linecap="round" />
 </svg>

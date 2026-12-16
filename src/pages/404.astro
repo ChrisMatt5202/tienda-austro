@@ -1,0 +1,129 @@
+---
+// 404.astro · Página que aparece cuando la ruta NO existe
+// Astro la convierte en 404.html y Vercel la muestra sola.
+// Una buena 404 no deja al visitante perdido: le da caminos.
+import Layout from "../layouts/Layout.astro";
+import { categorias, crearSlug } from "../data/productos.js";
+---
+
+<Layout titulo="Página no encontrada">
+  <section class="no-encontrada seccion">
+    <p class="codigo">404</p>
+    <h1>Esta página se perdió en el camino</h1>
+    <p>Puede que el enlace esté mal escrito o que el producto ya no exista. Prueba con uno de estos caminos:</p>
+
+    <div class="caminos">
+      <a class="boton" href="/">Ir al inicio</a>
+      <a class="boton boton-claro" href="/productos">Ver el catálogo</a>
+    </div>
+
+    <h2>O explora una categoría</h2>
+    <ul class="categorias">
+      {
+        categorias.map((cat) => (
+          <li>
+            <a href={`/categoria/${crearSlug(cat)}`}>{cat}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .no-encontrada {
+    max-width: 720px;
+    margin: 20px auto;
+    text-align: center;
+    background: var(--tarjeta);
+    border: 1px solid rgba(46, 42, 38, 0.12);
+    border-radius: 16px;
+    padding: 40px 24px;
+    box-shadow: 0 6px 18px rgba(46, 42, 38, 0.04);
+  }
+
+  .codigo {
+    margin: 0;
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--principal);
+  }
+
+  h1 {
+    margin: 12px 0;
+    font-size: 1.75rem;
+  }
+
+  .no-encontrada > p:not(.codigo) {
+    margin: 0 auto 24px;
+    max-width: 520px;
+    color: var(--suave);
+    line-height: 1.6;
+  }
+
+  .caminos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .boton {
+    display: inline-block;
+    background: var(--principal);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 11px 22px;
+    border-radius: 10px;
+    transition: background-color 0.2s ease;
+  }
+
+  .boton:hover {
+    background: var(--oscuro);
+  }
+
+  .boton-claro {
+    background: rgba(46, 42, 38, 0.08);
+    color: var(--texto);
+  }
+
+  .boton-claro:hover {
+    background: rgba(46, 42, 38, 0.16);
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    margin: 0 0 14px;
+    color: var(--texto);
+  }
+
+  .categorias {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .categorias a {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(184, 80, 48, 0.1);
+    color: var(--principal);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .categorias a:hover {
+    background: var(--principal);
+    color: #fff;
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
 // Categorias.astro · Sección que muestra las categorías como accesos directos
-// Cada tarjeta lleva a su sección del catálogo: /productos#ceramica
+// Cada tarjeta lleva a su página dinámica de categoría: /categoria/ceramica
 import { productos, categorias, crearSlug } from "../../data/productos.js";
 
 // Para cada categoría: su nombre, su slug, cuántos productos tiene y una imagen
@@ -20,7 +20,7 @@ const tarjetas = categorias.map((nombre) => {
   <div class="categorias">
     {
       tarjetas.map((cat) => (
-        <a class="categoria" href={`/productos#${cat.slug}`}>
+        <a class="categoria" href={`/categoria/${cat.slug}`}>
           <img src={cat.imagen} alt="" width="400" height="300" loading="lazy" />
           <span class="nombre">{cat.nombre}</span>
           <span class="cantidad">

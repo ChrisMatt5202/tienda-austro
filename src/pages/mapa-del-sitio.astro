@@ -1,0 +1,140 @@
+---
+// mapa-del-sitio.astro · Índice jerárquico de todo el sitio
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+import { menuPrincipal } from "../data/navegacion.js";
+import { productos, categorias, crearSlug } from "../data/productos.js";
+---
+
+<Layout
+  titulo="Mapa del sitio"
+  descripcion="Índice completo de páginas, categorías y productos de Tienda Austro"
+>
+  <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Mapa del sitio" }]} />
+
+  <section class="mapa-sitio">
+    <h1>Mapa del sitio</h1>
+    <p class="intro">
+      Explora la estructura completa de Tienda Austro, desde las páginas principales
+      hasta cada producto por categoría.
+    </p>
+
+    <ul class="arbol-principal">
+      <li>
+        <a href="/"><strong>Inicio</strong></a>
+
+        <ul>
+          <li>
+            <a href="/productos"><strong>Productos</strong> ({productos.length})</a>
+
+            <ul class="arbol-categorias">
+              {
+                categorias.map((cat) => {
+                  const deEsta = productos.filter((p) => p.categoria === cat);
+                  return (
+                    <li>
+                      <a href={`/categoria/${crearSlug(cat)}`}>
+                        <strong>{cat}</strong> ({deEsta.length})
+                      </a>
+                      <ul class="arbol-productos">
+                        {deEsta.map((p) => (
+                          <li>
+                            <a href={`/producto/${p.id}`}>{p.nombre}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </li>
+
+          {
+            menuPrincipal
+              .filter((item) => item.href !== "/" && item.href !== "/productos")
+              .map((item) => (
+                <li>
+                  <a href={item.href}>
+                    <strong>{item.texto}</strong>
+                  </a>
+                </li>
+              ))
+          }
+        </ul>
+      </li>
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .mapa-sitio {
+    background: var(--tarjeta);
+    border: 1px solid rgba(46, 42, 38, 0.12);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 6px 18px rgba(46, 42, 38, 0.04);
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 1.7rem;
+  }
+
+  .intro {
+    margin: 0 0 24px;
+    color: var(--suave);
+  }
+
+  .arbol-principal,
+  .arbol-principal ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 22px;
+  }
+
+  .arbol-principal {
+    padding-left: 0;
+  }
+
+  .arbol-principal ul {
+    margin-top: 8px;
+    border-left: 2px solid rgba(184, 80, 48, 0.25);
+  }
+
+  .arbol-principal li {
+    margin: 8px 0;
+    position: relative;
+  }
+
+  .arbol-categorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .arbol-categorias > li {
+    background: rgba(46, 42, 38, 0.03);
+    border: 1px solid rgba(46, 42, 38, 0.08);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 0;
+  }
+
+  .arbol-productos {
+    border-left: none !important;
+    padding-left: 12px !important;
+  }
+
+  a {
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  a:hover {
+    color: var(--principal);
+    text-decoration: underline;
+  }
+</style>
