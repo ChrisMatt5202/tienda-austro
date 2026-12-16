@@ -1,6 +1,6 @@
 ---
 // categoria/[slug].astro · UNA plantilla → UNA página por categoría
-// Mismo diseño de barra lateral que /productos
+// Mismo diseño de barra lateral que /productos + Reto 1 (enlaces a otras categorías)
 import Layout from "../../layouts/Layout.astro";
 import Migas from "../../components/Migas.astro";
 import ProductCard from "../../components/ProductCard.astro";
@@ -15,6 +15,7 @@ export function getStaticPaths() {
 
 const { categoria } = Astro.props;
 const deEsta = productos.filter((p) => p.categoria === categoria);
+const otrasCategorias = categorias.filter((c) => c !== categoria);
 const maxPrecio = Math.ceil(Math.max(...deEsta.map((p) => p.precio)));
 ---
 
@@ -94,6 +95,16 @@ const maxPrecio = Math.ceil(Math.max(...deEsta.map((p) => p.precio)));
       <h1 id="titulo-resultados" data-categoria={categoria}>
         {categoria} ({deEsta.length} {deEsta.length === 1 ? "resultado" : "resultados"})
       </h1>
+
+      <!-- Reto 1: Enlaces a las otras categorías arriba de los productos -->
+      <nav class="otras-categorias" aria-label="Otras categorías">
+        {
+          otrasCategorias.map((cat) => (
+            <a href={`/categoria/${crearSlug(cat)}`}>{cat}</a>
+          ))
+        }
+      </nav>
+
       <div class="grilla-3" id="contenedor-productos">
         {deEsta.map((producto) => <ProductCard {...producto} />)}
       </div>
@@ -243,7 +254,31 @@ const maxPrecio = Math.ceil(Math.max(...deEsta.map((p) => p.precio)));
 
   .panel-productos h1 {
     font-size: 1.45rem;
-    margin: 0 0 20px;
+    margin: 0 0 14px;
+  }
+
+  /* Reto 1: Enlaces a las otras categorías */
+  .otras-categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .otras-categorias a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(184, 80, 48, 0.1);
+    color: var(--principal);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .otras-categorias a:hover {
+    background: var(--principal);
+    color: #fff;
   }
 
   .grilla-3 {

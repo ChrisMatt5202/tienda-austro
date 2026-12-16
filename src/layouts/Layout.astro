@@ -21,9 +21,11 @@ const { titulo, descripcion = "Artesanías de Cuenca y del Austro ecuatoriano" }
     <title>{titulo} | Tienda Austro</title>
   </head>
   <body>
+    <a href="#contenido" class="saltar-contenido">Saltar al contenido</a>
+
     <Header />
 
-    <main class="contenido">
+    <main id="contenido" class="contenido">
       <!-- Aquí "cae" el contenido de cada página -->
       <slot />
     </main>
@@ -52,6 +54,25 @@ const { titulo, descripcion = "Artesanías de Cuenca y del Austro ecuatoriano" }
   html {
     scroll-behavior: smooth; /* las anclas (#ceramica) se desplazan suave */
     scroll-padding-top: 16px;
+  }
+
+  /* Reto 2: enlace de accesibilidad oculto hasta recibir foco con Tab */
+  .saltar-contenido {
+    position: fixed;
+    top: -60px;
+    left: 16px;
+    z-index: 999;
+    background: var(--principal);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.2s ease;
+  }
+
+  .saltar-contenido:focus {
+    top: 16px;
   }
 
   /* SEMANA 9 · La página completa dividida en 3 zonas con nombre.

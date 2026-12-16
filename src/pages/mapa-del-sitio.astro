@@ -1,5 +1,6 @@
 ---
 // mapa-del-sitio.astro · Índice jerárquico de todo el sitio
+// Reto 3: incluye el precio junto a cada producto
 import Layout from "../layouts/Layout.astro";
 import Migas from "../components/Migas.astro";
 import { menuPrincipal } from "../data/navegacion.js";
@@ -39,7 +40,10 @@ import { productos, categorias, crearSlug } from "../data/productos.js";
                       <ul class="arbol-productos">
                         {deEsta.map((p) => (
                           <li>
-                            <a href={`/producto/${p.id}`}>{p.nombre}</a>
+                            <a href={`/producto/${p.id}`}>
+                              <span>{p.nombre}</span>
+                              <span class="precio-mapa">— ${Number(p.precio).toFixed(2)}</span>
+                            </a>
                           </li>
                         ))}
                       </ul>
@@ -136,5 +140,12 @@ import { productos, categorias, crearSlug } from "../data/productos.js";
   a:hover {
     color: var(--principal);
     text-decoration: underline;
+  }
+
+  /* Reto 3: estilo del precio en el mapa del sitio */
+  .precio-mapa {
+    color: var(--suave);
+    font-size: 0.88rem;
+    font-weight: 600;
   }
 </style>
