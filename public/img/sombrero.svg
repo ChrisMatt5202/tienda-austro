@@ -1,1 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F6E7C8"/><ellipse cx="200" cy="200" rx="150" ry="34" fill="#E2C48A"/><path d="M125 200c0-60 30-100 75-100s75 40 75 100z" fill="#EDD39B"/><rect x="128" y="168" width="144" height="18" fill="#2E2A26"/><path d="M150 140h100M140 165h120M160 118h80" stroke="#D2B070" stroke-width="3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    
+    <clipPath id="crown-clip">
+      <path d="M 122,190 
+               C 122,140 134,102 162,98 
+               Q 200,108 238,98 
+               C 266,102 278,140 278,190 
+               Q 200,206 122,190 Z" />
+    </clipPath>
+  </defs>
+
+  
+  <rect width="400" height="300" fill="#f7e9cd" />
+
+  
+  <ellipse cx="200" cy="222" rx="115" ry="12" fill="#d9be8c" opacity="0.5" />
+
+  
+  <path d="M 46,192 
+           C 46,164 115,152 200,152 
+           C 285,152 354,164 354,192 
+           C 354,218 285,232 200,232 
+           C 115,232 46,218 46,192 Z" fill="#dfc18a" />
+
+  
+  <path d="M 52,194 
+           C 52,216 118,228 200,228 
+           C 282,228 348,216 348,194" fill="none" stroke="#c8a56a" stroke-width="2" opacity="0.7" />
+
+  
+  <ellipse cx="200" cy="192" rx="84" ry="20" fill="#bfa068" opacity="0.45" />
+
+  
+  <path d="M 122,190 
+           C 122,140 134,102 162,98 
+           Q 200,108 238,98 
+           C 266,102 278,140 278,190 
+           Q 200,206 122,190 Z" fill="#ebd09e" />
+
+  
+  <g clip-path="url(#crown-clip)">
+    
+    <ellipse cx="200" cy="100" rx="46" ry="14" fill="#d9bc88" opacity="0.55" />
+
+    
+    <g fill="none" stroke="#c8a870" stroke-width="1.8" stroke-linecap="round" opacity="0.65">
+      <path d="M 126,122 Q 200,136 274,122" />
+      <path d="M 118,136 Q 200,152 282,136" />
+      <path d="M 116,150 Q 200,166 284,150" />
+    </g>
+
+    
+    <path d="M 218,90 L 300,90 L 300,220 L 200,220 Q 230,150 218,90 Z" fill="#000000" opacity="0.05" />
+
+    
+    <path d="M 110,160 Q 200,180 290,160 L 290,184 Q 200,204 110,184 Z" fill="#2b2623" />
+
+    
+    <path d="M 112,163 Q 200,183 288,163" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.12" />
+    <path d="M 112,181 Q 200,201 288,181" fill="none" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+
+    
+    <rect x="244" y="168" width="12" height="24" rx="2" fill="#1e1a18" opacity="0.85" />
+    <line x1="250" y1="168" x2="250" y2="192" stroke="#3d3733" stroke-width="1" />
+  </g>
+</svg>

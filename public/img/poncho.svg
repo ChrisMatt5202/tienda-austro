@@ -1,1 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#FBEDE6"/><path d="M80 80h240l-30 170H110z" fill="#B5482F"/><path d="M95 120h210M100 160h200M105 200h190" stroke="#2E2A26" stroke-width="10" stroke-dasharray="14 10"/><path d="M110 250v25M130 250v25M150 250v25M170 250v25M190 250v25M210 250v25M230 250v25M250 250v25M270 250v25M290 250v25" stroke="#B5482F" stroke-width="4"/><path d="M180 80l20 25 20-25" fill="#FBEDE6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    
+    <clipPath id="poncho-clip">
+      <path d="M 88,82 
+               Q 135,76 176,78 
+               L 200,112 
+               L 224,78 
+               Q 265,76 312,82 
+               Q 320,84 318,94 
+               L 286,232 
+               Q 284,242 272,242 
+               L 128,242 
+               Q 116,242 114,232 
+               L 82,94 
+               Q 80,84 88,82 Z" />
+    </clipPath>
+  </defs>
+
+  
+  <rect width="400" height="300" fill="#fbf0ea" />
+
+  
+  <g stroke="#b24931" stroke-width="4.5" stroke-linecap="round">
+    <line x1="126" y1="240" x2="124" y2="264" />
+    <line x1="142" y1="240" x2="141" y2="266" />
+    <line x1="158" y1="240" x2="158" y2="264" />
+    <line x1="175" y1="240" x2="175" y2="267" />
+    <line x1="191" y1="240" x2="191" y2="265" />
+    <line x1="209" y1="240" x2="209" y2="265" />
+    <line x1="225" y1="240" x2="225" y2="267" />
+    <line x1="242" y1="240" x2="242" y2="264" />
+    <line x1="258" y1="240" x2="259" y2="266" />
+    <line x1="274" y1="240" x2="276" y2="264" />
+  </g>
+
+  
+  <g fill="#8c3622">
+    <circle cx="126" cy="242" r="2.2" />
+    <circle cx="142" cy="242" r="2.2" />
+    <circle cx="158" cy="242" r="2.2" />
+    <circle cx="175" cy="242" r="2.2" />
+    <circle cx="191" cy="242" r="2.2" />
+    <circle cx="209" cy="242" r="2.2" />
+    <circle cx="225" cy="242" r="2.2" />
+    <circle cx="242" cy="242" r="2.2" />
+    <circle cx="258" cy="242" r="2.2" />
+    <circle cx="274" cy="242" r="2.2" />
+  </g>
+
+  
+  <path d="M 88,82 
+           Q 135,76 176,78 
+           L 200,112 
+           L 224,78 
+           Q 265,76 312,82 
+           Q 320,84 318,94 
+           L 286,232 
+           Q 284,242 272,242 
+           L 128,242 
+           Q 116,242 114,232 
+           L 82,94 
+           Q 80,84 88,82 Z" fill="#b24931" />
+
+  
+  <g clip-path="url(#poncho-clip)">
+    
+    <polygon points="200,112 330,70 300,250 200,250" fill="#000000" opacity="0.06" />
+
+    
+    <line x1="70" y1="126" x2="330" y2="126" stroke="#2c2825" stroke-width="2" opacity="0.25" />
+    <g fill="#2c2825">
+      <rect x="96" y="132" width="14" height="8" rx="2" />
+      <rect x="124" y="132" width="14" height="8" rx="2" />
+      <rect x="152" y="132" width="14" height="8" rx="2" />
+      <rect x="180" y="132" width="14" height="8" rx="2" />
+      <rect x="206" y="132" width="14" height="8" rx="2" />
+      <rect x="234" y="132" width="14" height="8" rx="2" />
+      <rect x="262" y="132" width="14" height="8" rx="2" />
+      <rect x="290" y="132" width="14" height="8" rx="2" />
+    </g>
+
+    
+    <line x1="80" y1="166" x2="320" y2="166" stroke="#e9cfa2" stroke-width="2.5" opacity="0.9" />
+    <g fill="#2c2825">
+      <polygon points="120,174 128,182 120,190 112,182" />
+      <polygon points="160,174 168,182 160,190 152,182" />
+      <polygon points="200,174 208,182 200,190 192,182" />
+      <polygon points="240,174 248,182 240,190 232,182" />
+      <polygon points="280,174 288,182 280,190 272,182" />
+    </g>
+    <g fill="#e9cfa2">
+      <circle cx="140" cy="182" r="2.8" />
+      <circle cx="180" cy="182" r="2.8" />
+      <circle cx="220" cy="182" r="2.8" />
+      <circle cx="260" cy="182" r="2.8" />
+    </g>
+    <line x1="80" y1="198" x2="320" y2="198" stroke="#e9cfa2" stroke-width="2.5" opacity="0.9" />
+
+    
+    <g fill="#2c2825">
+      <rect x="116" y="212" width="14" height="8" rx="2" />
+      <rect x="144" y="212" width="14" height="8" rx="2" />
+      <rect x="172" y="212" width="14" height="8" rx="2" />
+      <rect x="193" y="212" width="14" height="8" rx="2" />
+      <rect x="214" y="212" width="14" height="8" rx="2" />
+      <rect x="242" y="212" width="14" height="8" rx="2" />
+      <rect x="270" y="212" width="14" height="8" rx="2" />
+    </g>
+
+    
+    <line x1="100" y1="234" x2="300" y2="234" stroke="#8c3622" stroke-width="2.5" opacity="0.6" />
+  </g>
+
+  
+  <path d="M 176,78 L 200,112 L 224,78" fill="none" stroke="#8c3622" stroke-width="2.5" stroke-linejoin="round" />
+</svg>

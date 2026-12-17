@@ -1,1 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#EEF3E6"/><path d="M150 120c0-50 100-50 100 0" fill="none" stroke="#6E5A2E" stroke-width="10"/><path d="M110 120h180l-15 130H125z" fill="#E2C48A"/><path d="M118 150h164M121 180h158M124 210h152" stroke="#C9A867" stroke-width="5"/><path d="M150 120v130M200 120v130M250 120v130" stroke="#C9A867" stroke-width="3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    
+    <clipPath id="bag-clip">
+      <path d="M 108,118 
+               Q 200,128 292,118 
+               Q 296,118 295,126 
+               L 278,232 
+               Q 276,246 258,246 
+               L 142,246 
+               Q 124,246 122,232 
+               L 105,126 
+               Q 104,118 108,118 Z" />
+    </clipPath>
+  </defs>
+
+  
+  <rect width="400" height="300" fill="#f0f4e8" />
+
+  
+  <ellipse cx="200" cy="249" rx="74" ry="8" fill="#cbd4be" opacity="0.6" />
+
+  
+  <path d="M 154,122 
+           C 154,68 246,68 246,122" fill="none" stroke="#574628" stroke-width="11" stroke-linecap="round" />
+
+  
+  <ellipse cx="200" cy="118" rx="92" ry="11" fill="#8f7245" />
+
+  
+  <path d="M 108,118 
+           Q 200,128 292,118 
+           Q 296,118 295,126 
+           L 278,232 
+           Q 276,246 258,246 
+           L 142,246 
+           Q 124,246 122,232 
+           L 105,126 
+           Q 104,118 108,118 Z" fill="#e5c890" />
+
+  
+  <g clip-path="url(#bag-clip)">
+    
+    <path d="M 218,110 L 305,110 L 290,255 L 200,255 Q 232,185 218,110 Z" fill="#000000" opacity="0.06" />
+
+    
+    <g fill="none" stroke="#c7a568" stroke-width="2.5" opacity="0.8">
+      <path d="M 98,144 Q 200,156 302,144" />
+      <path d="M 102,168 Q 200,180 298,168" />
+      <path d="M 106,192 Q 200,204 294,192" />
+      <path d="M 110,216 Q 200,228 290,216" />
+    </g>
+
+    
+    <g stroke="#b89558" stroke-width="2" stroke-linecap="round" opacity="0.55">
+      
+      <line x1="138" y1="126" x2="140" y2="146" />
+      <line x1="172" y1="128" x2="173" y2="148" />
+      <line x1="200" y1="129" x2="200" y2="149" />
+      <line x1="228" y1="128" x2="227" y2="148" />
+      <line x1="262" y1="126" x2="260" y2="146" />
+      
+      <line x1="124" y1="149" x2="126" y2="169" />
+      <line x1="156" y1="151" x2="157" y2="171" />
+      <line x1="186" y1="152" x2="186" y2="172" />
+      <line x1="214" y1="152" x2="214" y2="172" />
+      <line x1="244" y1="151" x2="243" y2="171" />
+      <line x1="276" y1="149" x2="274" y2="169" />
+      
+      <line x1="142" y1="173" x2="144" y2="193" />
+      <line x1="174" y1="175" x2="175" y2="195" />
+      <line x1="200" y1="176" x2="200" y2="196" />
+      <line x1="226" y1="175" x2="225" y2="195" />
+      <line x1="258" y1="173" x2="256" y2="193" />
+      
+      <line x1="130" y1="197" x2="132" y2="217" />
+      <line x1="160" y1="199" x2="161" y2="219" />
+      <line x1="188" y1="200" x2="188" y2="220" />
+      <line x1="212" y1="200" x2="212" y2="220" />
+      <line x1="240" y1="199" x2="239" y2="219" />
+      <line x1="270" y1="197" x2="268" y2="217" />
+    </g>
+
+    
+    <path d="M 110,224 Q 200,236 290,224 L 290,250 L 110,250 Z" fill="#d3b277" opacity="0.7" />
+    <path d="M 110,224 Q 200,236 290,224" fill="none" stroke="#b89558" stroke-width="2" opacity="0.6" />
+
+    
+    <path d="M 102,118 Q 200,128 298,118" fill="none" stroke="#c7a568" stroke-width="5" stroke-linecap="round" />
+
+    
+    <path d="M 122,135 L 136,225" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.18" />
+  </g>
+
+  
+  <path d="M 148,126 
+           C 148,64 252,64 252,126" fill="none" stroke="#705a33" stroke-width="11" stroke-linecap="round" />
+  
+  <path d="M 160,96 C 180,76 220,76 240,96" fill="none" stroke="#9c804e" stroke-width="2.5" stroke-linecap="round" opacity="0.6" />
+
+  
+  <g fill="#574628">
+    <rect x="141" y="121" width="14" height="10" rx="3" />
+    <rect x="245" y="121" width="14" height="10" rx="3" />
+  </g>
+  <g fill="#e5c890" opacity="0.8">
+    <circle cx="148" cy="126" r="2" />
+    <circle cx="252" cy="126" r="2" />
+  </g>
+</svg>

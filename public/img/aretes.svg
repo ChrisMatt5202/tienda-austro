@@ -1,1 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F3EEF6"/><g fill="none" stroke="#B9A04A" stroke-width="5"><path d="M140 70v30"/><path d="M260 70v30"/><path d="M140 100c-35 20-35 90 0 110 35-20 35-90 0-110z"/><path d="M260 100c-35 20-35 90 0 110 35-20 35-90 0-110z"/><path d="M140 120c-18 15-18 55 0 70 18-15 18-55 0-70zM260 120c-18 15-18 55 0 70 18-15 18-55 0-70z" stroke-width="3"/></g><circle cx="140" cy="65" r="8" fill="#B9A04A"/><circle cx="260" cy="65" r="8" fill="#B9A04A"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  
+  <rect width="400" height="300" fill="#f3eff6" />
+
+  
+  <g transform="translate(135, 50)">
+    
+    <circle cx="0" cy="12" r="9" fill="#bfa340" />
+    <circle cx="0" cy="12" r="4.5" fill="#f3eff6" />
+    <circle cx="0" cy="12" r="2.2" fill="#8c7222" />
+    <rect x="-2.5" y="21" width="5" height="20" rx="2" fill="#bfa340" />
+    
+    <circle cx="0" cy="43" r="4.5" fill="none" stroke="#8c7222" stroke-width="2.5" />
+
+    
+    <path d="M 0,48 C 36,80 38,136 0,168 C -38,136 -36,80 0,48 Z" fill="#fbf8ee" stroke="#bfa340" stroke-width="6" stroke-linejoin="round" />
+    
+    
+    <path d="M 0,60 C 26,86 27,130 0,156 C -27,130 -26,86 0,60 Z" fill="none" stroke="#bfa340" stroke-width="2.8" />
+
+    
+    <path d="M 0,66 L 0,150" stroke="#bfa340" stroke-width="2" />
+    <path d="M -18,108 L 18,108" stroke="#bfa340" stroke-width="2" />
+    <path d="M 0,74 C 12,86 12,102 0,108 C -12,102 -12,86 0,74 Z" fill="none" stroke="#8c7222" stroke-width="2" />
+    <path d="M 0,142 C 12,130 12,114 0,108 C -12,114 -12,130 0,142 Z" fill="none" stroke="#8c7222" stroke-width="2" />
+    
+    
+    <circle cx="0" cy="108" r="4.5" fill="#8c7222" />
+    <circle cx="-11" cy="108" r="2.2" fill="#bfa340" />
+    <circle cx="11" cy="108" r="2.2" fill="#bfa340" />
+    
+    
+    <line x1="0" y1="168" x2="0" y2="179" stroke="#8c7222" stroke-width="2.5" />
+    <circle cx="0" cy="183" r="6" fill="#bfa340" />
+    <circle cx="-14" cy="171" r="2.8" fill="#bfa340" />
+    <circle cx="14" cy="171" r="2.8" fill="#bfa340" />
+  </g>
+
+  
+  <g transform="translate(265, 50)">
+    
+    <circle cx="0" cy="12" r="9" fill="#bfa340" />
+    <circle cx="0" cy="12" r="4.5" fill="#f3eff6" />
+    <circle cx="0" cy="12" r="2.2" fill="#8c7222" />
+    <rect x="-2.5" y="21" width="5" height="20" rx="2" fill="#bfa340" />
+    
+    <circle cx="0" cy="43" r="4.5" fill="none" stroke="#8c7222" stroke-width="2.5" />
+
+    
+    <path d="M 0,48 C 36,80 38,136 0,168 C -38,136 -36,80 0,48 Z" fill="#fbf8ee" stroke="#bfa340" stroke-width="6" stroke-linejoin="round" />
+    
+    
+    <path d="M 0,60 C 26,86 27,130 0,156 C -27,130 -26,86 0,60 Z" fill="none" stroke="#bfa340" stroke-width="2.8" />
+
+    
+    <path d="M 0,66 L 0,150" stroke="#bfa340" stroke-width="2" />
+    <path d="M -18,108 L 18,108" stroke="#bfa340" stroke-width="2" />
+    <path d="M 0,74 C 12,86 12,102 0,108 C -12,102 -12,86 0,74 Z" fill="none" stroke="#8c7222" stroke-width="2" />
+    <path d="M 0,142 C 12,130 12,114 0,108 C -12,114 -12,130 0,142 Z" fill="none" stroke="#8c7222" stroke-width="2" />
+    
+    
+    <circle cx="0" cy="108" r="4.5" fill="#8c7222" />
+    <circle cx="-11" cy="108" r="2.2" fill="#bfa340" />
+    <circle cx="11" cy="108" r="2.2" fill="#bfa340" />
+    
+    
+    <line x1="0" y1="168" x2="0" y2="179" stroke="#8c7222" stroke-width="2.5" />
+    <circle cx="0" cy="183" r="6" fill="#bfa340" />
+    <circle cx="-14" cy="171" r="2.8" fill="#bfa340" />
+    <circle cx="14" cy="171" r="2.8" fill="#bfa340" />
+  </g>
+</svg>

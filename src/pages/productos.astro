@@ -2,7 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import Migas from "../components/Migas.astro";
 import ProductCard from "../components/ProductCard.astro";
-import { productos, categorias, crearSlug } from "../data/productos.js";
+import SidebarFiltros from "../components/SidebarFiltros.astro";
+import { productos } from "../data/productos.js";
 
 const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
 ---
@@ -11,60 +12,8 @@ const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
   <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Productos" }]} />
 
   <div class="catalogo-layout">
-    <!-- Barra lateral izquierda (<aside>) -->
-    <aside class="filtros" aria-label="Filtros de catálogo">
-      <div class="grupo-filtro">
-        <h2>Categoría</h2>
-        <ul class="lista-categorias">
-          <li>
-            <a href="/productos" class="activa">Todas</a>
-          </li>
-          {
-            categorias.map((cat) => (
-              <li>
-                <a href={`/categoria/${crearSlug(cat)}`}>{cat}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+    <SidebarFiltros categoriaActiva="Todas" maxPrecio={maxPrecio} />
 
-      <div class="grupo-filtro">
-        <h2>Rango de precio</h2>
-        <input
-          type="range"
-          id="filtro-precio"
-          min="0"
-          max={maxPrecio}
-          value={maxPrecio}
-          step="1"
-        />
-        <div class="valores-precio">
-          <span>$0</span>
-          <strong id="precio-actual">Hasta ${maxPrecio}</strong>
-        </div>
-      </div>
-
-      <div class="grupo-filtro">
-        <h2>Ordenar por:</h2>
-        <ul class="lista-radios">
-          <li>
-            <label>
-              <input type="radio" name="orden" value="popularidad" checked />
-              <span>Popularidad</span>
-            </label>
-          </li>
-          <li>
-            <label>
-              <input type="radio" name="orden" value="menor-precio" />
-              <span>Menor precio</span>
-            </label>
-          </li>
-        </ul>
-      </div>
-    </aside>
-
-    <!-- Sección principal derecha (<section>) -->
     <section class="panel-productos">
       <h1 id="titulo-resultados">Todos los Productos ({productos.length} resultados)</h1>
       <div class="grilla-3" id="contenedor-productos">
@@ -75,12 +24,17 @@ const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
 </Layout>
 
 <script>
-  const rangoPrecio = document.getElementById("filtro-precio") as HTMLInputElement | null;
-  const textoPrecio = document.getElementById("precio-actual");
+  const rangoMin = document.getElementById("filtro-precio-min") as HTMLInputElement | null;
+  const rangoMax = document.getElementById("filtro-precio-max") as HTMLInputElement | null;
+  const inputMin = document.getElementById("input-precio-min") as HTMLInputElement | null;
+  const inputMax = document.getElementById("input-precio-max") as HTMLInputElement | null;
+  const pistaPrecio = document.getElementById("pista-precio");
   const radiosOrden = document.querySelectorAll<HTMLInputElement>('input[name="orden"]');
+  const btnLimpiar = document.getElementById("btn-limpiar-filtros");
   const contenedor = document.getElementById("contenedor-productos");
   const tituloResultados = document.getElementById("titulo-resultados");
 
+  const maxGlobal = Number(rangoMax?.max || 100);
   const params = new URLSearchParams(window.location.search);
   const busquedaInicial = (params.get("q") || "").toLowerCase().trim();
 
@@ -88,11 +42,27 @@ const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
     ? Array.from(contenedor.querySelectorAll<HTMLElement>(".tarjeta-producto"))
     : [];
 
-  function actualizarCatalogo() {
-    if (!contenedor || !rangoPrecio) return;
+  function actualizarPista(minVal: number, maxVal: number) {
+    if (!pistaPrecio || maxGlobal <= 0) return;
+    const pctMin = (minVal / maxGlobal) * 100;
+    const pctMax = 100 - (maxVal / maxGlobal) * 100;
+    pistaPrecio.style.left = `${pctMin}%`;
+    pistaPrecio.style.right = `${pctMax}%`;
+  }
 
-    const limitePrecio = Number(rangoPrecio.value);
-    if (textoPrecio) textoPrecio.textContent = `Hasta $${limitePrecio}`;
+  function actualizarCatalogo() {
+    if (!contenedor || !rangoMin || !rangoMax) return;
+
+    let minVal = Number(rangoMin.value);
+    let maxVal = Number(rangoMax.value);
+
+    if (minVal > maxVal) {
+      [minVal, maxVal] = [maxVal, minVal];
+    }
+
+    if (inputMin) inputMin.value = String(minVal);
+    if (inputMax) inputMax.value = String(maxVal);
+    actualizarPista(minVal, maxVal);
 
     const ordenSeleccionado =
       Array.from(radiosOrden).find((r) => r.checked)?.value || "popularidad";
@@ -101,7 +71,7 @@ const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
       const precio = Number(card.dataset.precio || 0);
       const nombre = card.dataset.nombre || "";
 
-      const cumplePrecio = precio <= limitePrecio;
+      const cumplePrecio = precio >= minVal && precio <= maxVal;
       const cumpleBusqueda = !busquedaInicial || nombre.includes(busquedaInicial);
 
       return cumplePrecio && cumpleBusqueda;
@@ -110,6 +80,10 @@ const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
     if (ordenSeleccionado === "menor-precio") {
       visibles.sort(
         (a, b) => Number(a.dataset.precio || 0) - Number(b.dataset.precio || 0)
+      );
+    } else if (ordenSeleccionado === "mayor-precio") {
+      visibles.sort(
+        (a, b) => Number(b.dataset.precio || 0) - Number(a.dataset.precio || 0)
       );
     }
 
@@ -121,97 +95,41 @@ const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
     }
   }
 
-  rangoPrecio?.addEventListener("input", actualizarCatalogo);
+  rangoMin?.addEventListener("input", actualizarCatalogo);
+  rangoMax?.addEventListener("input", actualizarCatalogo);
+
+  inputMin?.addEventListener("change", () => {
+    if (!rangoMin || !inputMin) return;
+    rangoMin.value = String(Math.max(0, Math.min(Number(inputMin.value) || 0, maxGlobal)));
+    actualizarCatalogo();
+  });
+
+  inputMax?.addEventListener("change", () => {
+    if (!rangoMax || !inputMax) return;
+    rangoMax.value = String(Math.max(0, Math.min(Number(inputMax.value) || 0, maxGlobal)));
+    actualizarCatalogo();
+  });
+
   radiosOrden.forEach((r) => r.addEventListener("change", actualizarCatalogo));
 
+  btnLimpiar?.addEventListener("click", () => {
+    if (rangoMin) rangoMin.value = "0";
+    if (rangoMax) rangoMax.value = String(maxGlobal);
+    const radioPop = Array.from(radiosOrden).find((r) => r.value === "popularidad");
+    if (radioPop) radioPop.checked = true;
+    actualizarCatalogo();
+  });
+
+  actualizarPista(0, maxGlobal);
   if (busquedaInicial) actualizarCatalogo();
 </script>
 
 <style>
   .catalogo-layout {
     display: grid;
-    grid-template-columns: 250px 1fr;
+    grid-template-columns: 270px 1fr;
     gap: 28px;
     align-items: start;
-  }
-
-  .filtros {
-    position: sticky;
-    top: 20px;
-    background: var(--tarjeta);
-    border: 1px solid rgba(46, 42, 38, 0.12);
-    border-radius: 16px;
-    padding: 22px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    box-shadow: 0 6px 18px rgba(46, 42, 38, 0.04);
-  }
-
-  .grupo-filtro h2 {
-    font-size: 1.05rem;
-    margin: 0 0 12px;
-  }
-
-  .lista-categorias,
-  .lista-radios {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .lista-categorias a {
-    display: block;
-    padding: 7px 12px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 0.94rem;
-    color: var(--texto);
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  .lista-categorias a:hover {
-    background: rgba(184, 80, 48, 0.1);
-    color: var(--principal);
-  }
-
-  .lista-categorias a.activa {
-    background: var(--principal);
-    color: #fff;
-    font-weight: 600;
-  }
-
-  label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    font-size: 0.94rem;
-    color: var(--texto);
-  }
-
-  input[type="radio"] {
-    accent-color: var(--principal);
-    width: 16px;
-    height: 16px;
-    cursor: pointer;
-  }
-
-  input[type="range"] {
-    width: 100%;
-    accent-color: var(--principal);
-    cursor: pointer;
-  }
-
-  .valores-precio {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.85rem;
-    color: var(--suave);
-    margin-top: 6px;
   }
 
   .panel-productos {
@@ -242,10 +160,6 @@ const maxPrecio = Math.ceil(Math.max(...productos.map((p) => p.precio)));
   @media (max-width: 780px) {
     .catalogo-layout {
       grid-template-columns: 1fr;
-    }
-
-    .filtros {
-      position: static;
     }
   }
 
