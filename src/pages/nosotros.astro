@@ -1,62 +1,255 @@
 ---
+// nosotros.astro · Página Nosotros → ruta "/nosotros"
 import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
 import Beneficio from "../components/Beneficio.astro";
 ---
 
-<Layout title="Nosotros | Tienda Austro">
+<Layout titulo="Nosotros" descripcion="Conoce la historia y valores de Tienda Austro">
+  <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Nosotros" }]} />
+
   <section class="nosotros-container">
-    <div class="historia">
-      <h1>Nuestra Historia</h1>
-      <p>
-        En <strong>Tienda Austro</strong> conectamos el talento de los talleres artesanales 
-        de Cuenca, Gualaceo, Chordeleg y Sígsig directamente con tu hogar. Cada pieza conserva 
-        técnicas ancestrales transmitidas de generación en generación.
-      </p>
+    <!-- Bloque 1: Historia + Imagen -->
+    <div class="hero-nosotros">
+      <div class="historia-col">
+        <span class="pildora-tradicion">TRADICIÓN DEL AUSTRO</span>
+        <h1>Nuestra Historia</h1>
+        <p class="historia-texto">
+          En <strong>Tienda Austro</strong> conectamos el talento de los talleres artesanales
+          de Cuenca, Gualaceo, Chordeleg y Sígsig directamente con tu hogar. Cada pieza
+          conserva técnicas ancestrales transmitidas de generación en generación, uniendo
+          la riqueza cultural de nuestra tierra con el diseño contemporáneo.
+        </p>
+
+        <div class="stats-card">
+          <div class="stat-item">
+            <strong>+40</strong>
+            <span>Familias artesanas</span>
+          </div>
+          <div class="stat-item">
+            <strong>4</strong>
+            <span>Cantones unidos</span>
+          </div>
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>Hecho a mano</span>
+          </div>
+        </div>
+      </div>
+
+      <figure class="imagen-card">
+        <img
+          src="/img/taller-artesanal.svg"
+          alt="Artesana del Austro trabajando cerámica en su taller"
+          loading="lazy"
+        />
+        <figcaption>✨ Preservando técnicas ancestrales</figcaption>
+      </figure>
     </div>
 
-    <h2>¿Por qué elegirnos?</h2>
-    <div class="beneficios-grid">
-      <Beneficio
-        icono="🧶"
-        titulo="100% Hecho a Mano"
-        texto="Cada artículo es elaborado artesanalmente, garantizando piezas únicas y auténticas."
-      />
-      <Beneficio
-        icono="🤝"
-        titulo="Comercio Justo"
-        texto="Trabajamos directamente con familias artesanas del Austro ecuatoriano sin intermediarios."
-      />
-      <Beneficio
-        icono="🚚"
-        titulo="Envíos Seguros"
-        texto="Empacamos cada cerámica, joya y textil con el máximo cuidado hasta la puerta de tu casa."
-      />
+    <!-- Bloque 2: Beneficios -->
+    <div class="beneficios-seccion">
+      <h2>¿Por qué elegirnos?</h2>
+      <div class="beneficios-grid">
+        <Beneficio
+          icono="🧶"
+          titulo="100% Hecho a Mano"
+          texto="Cada artículo es elaborado artesanalmente, garantizando piezas únicas, detalladas y auténticas."
+        />
+        <Beneficio
+          icono="🤝"
+          titulo="Comercio Justo"
+          texto="Trabajamos directamente con familias artesanas del Austro ecuatoriano, eliminando intermediarios."
+        />
+        <Beneficio
+          icono="🚚"
+          titulo="Envíos Seguros"
+          texto="Empacamos cada cerámica, joya y textil con el máximo cuidado hasta la puerta de tu casa."
+        />
+      </div>
+    </div>
+
+    <!-- Bloque 3: Banner inferior -->
+    <div class="banner-cantones">
+      <p class="banner-titulo">De nuestras manos a tu hogar</p>
+      <div class="chips-cantones">
+        <span class="chip">Cuenca · Cerámica y sombreros</span>
+        <span class="chip">Gualaceo · Textiles en ikat</span>
+        <span class="chip">Chordeleg · Filigrana de plata</span>
+        <span class="chip">Sígsig · Paja toquilla</span>
+      </div>
     </div>
   </section>
 </Layout>
 
 <style>
   .nosotros-container {
-    max-width: 1000px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 2rem 1rem;
+    padding: 1.5rem 0 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
   }
-  .historia {
-    max-width: 700px;
-    margin-bottom: 3rem;
+
+  /* Bloque 1: 2 columnas */
+  .hero-nosotros {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
   }
-  h1, h2 {
+
+  .pildora-tradicion {
+    display: inline-block;
+    background: var(--principal, #b5482f);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 3.8vw, 2.7rem);
     color: #2c241e;
+    margin: 0 0 16px;
+    line-height: 1.15;
   }
-  .historia p {
+
+  .historia-texto {
     color: #5c534b;
-    line-height: 1.6;
-    font-size: 1.05rem;
+    line-height: 1.7;
+    font-size: 1.02rem;
+    margin: 0 0 24px;
   }
+
+  .stats-card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: rgba(181, 72, 47, 0.06);
+    border: 1px solid rgba(181, 72, 47, 0.14);
+    border-radius: 14px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-item strong {
+    font-size: 1.45rem;
+    color: var(--principal, #b5482f);
+  }
+
+  .stat-item span {
+    font-size: 0.82rem;
+    color: #5c534b;
+  }
+
+  .imagen-card {
+    margin: 0;
+    background: var(--tarjeta, #fff);
+    border: 1px solid rgba(46, 42, 38, 0.1);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 10px 28px rgba(46, 42, 38, 0.08);
+  }
+
+  .imagen-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+
+  .imagen-card figcaption {
+    text-align: center;
+    font-size: 0.86rem;
+    color: #6f665e;
+    margin-top: 12px;
+    font-weight: 500;
+  }
+
+  /* Bloque 2: Beneficios */
+  .beneficios-seccion h2 {
+    text-align: center;
+    font-size: 1.7rem;
+    color: #2c241e;
+    margin: 0 0 1.5rem;
+  }
+
   .beneficios-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
-    margin-top: 1.5rem;
+  }
+
+  .beneficios-grid :global(.beneficio),
+  .beneficios-grid :global(article),
+  .beneficios-grid :global(div) {
+    border-top: 3px solid var(--principal, #b5482f);
+  }
+
+  /* Bloque 3: Banner inferior */
+  .banner-cantones {
+    background: linear-gradient(135deg, #b5482f 0%, #8f3520 100%);
+    border-radius: 16px;
+    padding: 26px 24px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(143, 53, 32, 0.2);
+  }
+
+  .banner-titulo {
+    margin: 0 0 14px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .chips-cantones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .chip {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .hero-nosotros {
+      grid-template-columns: 1fr;
+    }
+
+    .beneficios-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .stats-card {
+      grid-template-columns: 1fr;
+    }
+
+    .imagen-card img {
+      height: 240px;
+    }
   }
 </style>

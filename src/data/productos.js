@@ -15,7 +15,7 @@ export const productos = [
     precio: 45.0,
     imagen: "/img/sombrero.svg",
     descripcion: "Tejido a mano en Sígsig. Fresco, liviano y enrollable.",
-    destacado: true,
+    destacado: false,
   },
   {
     id: 2,
@@ -24,7 +24,7 @@ export const productos = [
     precio: 28.5,
     imagen: "/img/jarron.svg",
     descripcion: "Cerámica esmaltada con motivos cañaris, hecha en Cuenca.",
-    destacado: true,
+    destacado: false,
   },
   {
     id: 3,
@@ -33,7 +33,7 @@ export const productos = [
     precio: 35.0,
     imagen: "/img/aretes.svg",
     descripcion: "Plata 950 trabajada hilo por hilo en Chordeleg.",
-    destacado: true,
+    destacado: false,
   },
   {
     id: 4,
@@ -79,7 +79,7 @@ export const productos = [
     precio: 26.0,
     imagen: "/img/cinturon.svg",
     descripcion: "Cuero genuino curtido y labrado artesanalmente en Cotacachi y Cuenca.",
-    destacado: false,
+    destacado: true,
   },
   {
     id: 9,
@@ -89,6 +89,25 @@ export const productos = [
     imagen: "/img/abrigo.svg",
     descripcion: "Tejido en telar tradicional, abrigado y teñido con tintes naturales.",
     destacado: false,
+  },
+  // --- 2 PRODUCTOS NUEVOS (SEMANA 10) ---
+  {
+    id: 10,
+    nombre: "Reloj con filigrana",
+    categoria: "Joyería",
+    precio: 75.0,
+    imagen: "/img/reloj.svg",
+    descripcion: "Esfera rodeada de finos detalles en plata 950 trabajada en Cuenca.",
+    destacado: true,
+  },
+  {
+    id: 11,
+    nombre: "Chaqueta de cuero",
+    categoria: "Cuero",
+    precio: 120.0,
+    imagen: "/img/chaqueta.svg",
+    descripcion: "Confeccionada a mano, abrigada y con acabados duraderos.",
+    destacado: true,
   },
 ];
 

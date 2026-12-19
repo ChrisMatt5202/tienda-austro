@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" width="240" height="200">
+  
+  <rect x="0" y="0" width="240" height="200" fill="#E8EFEA" />
+
+  
+  <g transform="translate(120, 100) scale(0.85) translate(-120, -100)">
+    <ellipse cx="120" cy="182" rx="34" ry="4" fill="#D1DBD4" />
+
+    <path d="M98 18 C98 14, 142 14, 142 18 L145 58 L95 58 Z" fill="#633D2E" />
+    <line x1="97" y1="30" x2="143" y2="30" stroke="#4D2E22" stroke-width="1.5" opacity="0.6" />
+    <line x1="96" y1="42" x2="144" y2="42" stroke="#4D2E22" stroke-width="1.5" opacity="0.6" />
+    <line x1="120" y1="16" x2="120" y2="56" stroke="#4D2E22" stroke-width="1.2" opacity="0.4" />
+    <line x1="101" y1="20" x2="99" y2="54" stroke="#855947" stroke-width="1.2" stroke-dasharray="3,2.5" stroke-linecap="round" />
+    <line x1="139" y1="20" x2="141" y2="54" stroke="#855947" stroke-width="1.2" stroke-dasharray="3,2.5" stroke-linecap="round" />
+    <rect x="95" y="48" width="50" height="8" fill="#3D241A" opacity="0.4" />
+
+    <path d="M95 142 L145 142 L142 178 C142 180, 98 180, 98 178 Z" fill="#633D2E" />
+    <line x1="96" y1="156" x2="144" y2="156" stroke="#4D2E22" stroke-width="1.5" opacity="0.6" />
+    <line x1="97" y1="168" x2="143" y2="168" stroke="#4D2E22" stroke-width="1.5" opacity="0.6" />
+    <line x1="120" y1="144" x2="120" y2="178" stroke="#4D2E22" stroke-width="1.2" opacity="0.4" />
+    <line x1="99" y1="146" x2="101" y2="176" stroke="#855947" stroke-width="1.2" stroke-dasharray="3,2.5" stroke-linecap="round" />
+    <line x1="141" y1="146" x2="139" y2="176" stroke="#855947" stroke-width="1.2" stroke-dasharray="3,2.5" stroke-linecap="round" />
+    <rect x="95" y="142" width="50" height="8" fill="#3D241A" opacity="0.4" />
+
+    <path d="M91 46 L98 46 L96 70 L84 74 Z" fill="#DDA785" />
+    <path d="M149 46 L142 46 L144 70 L156 74 Z" fill="#DDA785" />
+    <path d="M91 154 L98 154 L96 130 L84 126 Z" fill="#DDA785" />
+    <path d="M149 154 L142 154 L144 130 L156 126 Z" fill="#DDA785" />
+
+    <rect x="167" y="92" width="6" height="16" rx="2" fill="#CFA080" />
+    <line x1="168" y1="96" x2="172" y2="96" stroke="#B07A57" stroke-width="1" />
+    <line x1="168" y1="100" x2="172" y2="100" stroke="#B07A57" stroke-width="1" />
+    <line x1="168" y1="104" x2="172" y2="104" stroke="#B07A57" stroke-width="1" />
+
+    <circle cx="120" cy="100" r="50" fill="#DDA785" />
+    <circle cx="120" cy="100" r="47.5" fill="none" stroke="#B87E5B" stroke-width="2.5" stroke-dasharray="1.8,2" />
+    <circle cx="120" cy="100" r="45" fill="#EAC1A6" />
+
+    <circle cx="120" cy="100" r="42" fill="#F5F1E8" />
+
+    <circle cx="120" cy="100" r="39" fill="none" stroke="#6E665C" stroke-width="0.9" />
+    <circle cx="120" cy="100" r="37.2" fill="none" stroke="#6E665C" stroke-width="0.6" stroke-dasharray="1.5,2.4" />
+
+    <g fill="#C9926E">
+      <rect x="118.2" y="64.5" width="1.4" height="8" rx="0.5" />
+      <rect x="120.4" y="64.5" width="1.4" height="8" rx="0.5" />
+      <rect x="134.5" y="68.5" width="1.8" height="7" rx="0.5" transform="rotate(30 135.4 72)" />
+      <rect x="147" y="81" width="1.8" height="7" rx="0.5" transform="rotate(60 147.9 84.5)" />
+      <rect x="148.5" y="99.1" width="7" height="1.8" rx="0.5" />
+      <rect x="147" y="112" width="1.8" height="7" rx="0.5" transform="rotate(-60 147.9 115.5)" />
+      <rect x="134.5" y="124.5" width="1.8" height="7" rx="0.5" transform="rotate(-30 135.4 128)" />
+      <rect x="119.1" y="133" width="1.8" height="3.2" rx="0.5" />
+      <rect x="103.7" y="124.5" width="1.8" height="7" rx="0.5" transform="rotate(30 104.6 128)" />
+      <rect x="91.2" y="112" width="1.8" height="7" rx="0.5" transform="rotate(60 92.1 115.5)" />
+      <rect x="84.5" y="99.1" width="7" height="1.8" rx="0.5" />
+      <rect x="91.2" y="81" width="1.8" height="7" rx="0.5" transform="rotate(-60 92.1 84.5)" />
+      <rect x="103.7" y="68.5" width="1.8" height="7" rx="0.5" transform="rotate(-30 104.6 72)" />
+    </g>
+
+    <rect x="110" y="81.5" width="20" height="1.8" rx="0.9" fill="#524C45" />
+    <rect x="114" y="85" width="12" height="1.2" rx="0.6" fill="#7D756C" />
+
+    <circle cx="120" cy="118.5" r="12" fill="none" stroke="#8A8076" stroke-width="0.7" />
+    <g stroke="#6E665C" stroke-width="0.7" stroke-linecap="round">
+      <line x1="120" y1="107.5" x2="120" y2="110" />
+      <line x1="120" y1="127" x2="120" y2="129.5" />
+      <line x1="109" y1="118.5" x2="111.5" y2="118.5" />
+      <line x1="128.5" y1="118.5" x2="131" y2="118.5" />
+    </g>
+    <line x1="120" y1="118.5" x2="120" y2="109" stroke="#C9926E" stroke-width="1" stroke-linecap="round" />
+    <circle cx="120" cy="118.5" r="1.4" fill="#B87E5B" />
+
+    <polygon points="120,102 122.5,99 101,85 98,87.5" fill="#B87E5B" />
+    <polygon points="120,102 117.5,99 144,80 147,82" fill="#CFA080" />
+    <circle cx="120" cy="100" r="2.6" fill="#8E5F40" />
+    <circle cx="120" cy="100" r="1.2" fill="#F0CEB5" />
+  </g>
+</svg>

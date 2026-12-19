@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" width="320" height="280">
+  <defs>
+    <linearGradient id="leatherBase" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2c2f34" />
+      <stop offset="50%" stop-color="#353940" />
+      <stop offset="100%" stop-color="#2a2d32" />
+    </linearGradient>
+
+    <linearGradient id="innerLining" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#25282d" />
+      <stop offset="60%" stop-color="#1d2024" />
+      <stop offset="100%" stop-color="#16181b" />
+    </linearGradient>
+
+    <linearGradient id="metalZip" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b929a" />
+      <stop offset="50%" stop-color="#d5dbe2" />
+      <stop offset="100%" stop-color="#7c828a" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="0" y="0" width="320" height="280" fill="#F2E7D5" />
+
+  
+  <g transform="translate(160, 140) scale(0.72) translate(-160, -140)">
+    
+    <ellipse cx="160" cy="264" rx="108" ry="6" fill="#141619" opacity="0.12" />
+
+    
+    <path d="M125 16 Q160 22 195 16 L202 26 L118 26 Z" fill="#2f333a" />
+
+    
+    <path d="M118 22 L202 22 L198 240 L122 240 Z" fill="url(#innerLining)" />
+
+    
+    <path d="M138 35 C135 75, 136 125, 134 225" fill="none" stroke="#2f333a" stroke-width="5" stroke-linecap="round" opacity="0.5" />
+    <path d="M158 35 C160 85, 155 140, 157 225" fill="none" stroke="#141619" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+    <path d="M178 35 C182 90, 177 150, 180 225" fill="none" stroke="#2f333a" stroke-width="5" stroke-linecap="round" opacity="0.4" />
+
+    
+    <path d="M126 24 Q160 32 194 24 L192 40 Q160 44 128 40 Z" fill="#1e2024" stroke="#121417" stroke-width="2" />
+    <rect x="148" y="31" width="24" height="6" rx="1.5" fill="#2c2f34" stroke="#121417" stroke-width="1.5" />
+
+    
+    <rect x="132" y="220" width="56" height="20" fill="#23262b" stroke="#121417" stroke-width="2" />
+    <g stroke="#141619" stroke-width="1.6">
+      <line x1="139" y1="221" x2="139" y2="239" />
+      <line x1="145" y1="221" x2="145" y2="239" />
+      <line x1="151" y1="221" x2="151" y2="239" />
+      <line x1="157" y1="221" x2="157" y2="239" />
+      <line x1="163" y1="221" x2="163" y2="239" />
+      <line x1="169" y1="221" x2="169" y2="239" />
+      <line x1="175" y1="221" x2="175" y2="239" />
+      <line x1="181" y1="221" x2="181" y2="239" />
+    </g>
+    <line x1="132" y1="230" x2="188" y2="230" stroke="#141619" stroke-width="1.5" />
+
+    
+    <path d="M108 42 C72 56, 48 106, 38 168 C34 194, 38 220, 56 238 L92 232 C84 210, 84 185, 88 158 C92 126, 98 92, 110 62 Z" fill="url(#leatherBase)" stroke="#121417" stroke-width="3" stroke-linejoin="round" />
+    <path d="M68 82 Q82 90 92 106" fill="none" stroke="#121417" stroke-width="2.5" />
+    <path d="M64 96 C52 120, 44 150, 43 178 C49 170, 56 164, 65 162 C62 142, 66 118, 76 100 Z" fill="#464b53" opacity="0.7" />
+    <path d="M46 184 C54 176, 66 174, 78 180 C68 188, 56 196, 52 210 C45 202, 43 192, 46 184 Z" fill="#525861" opacity="0.6" />
+    <path d="M58 148 Q72 134 86 144 Q74 152 62 162 Z" fill="#1e2024" opacity="0.65" />
+    <path d="M52 204 Q68 190 83 200 Q72 212 60 226 Z" fill="#1e2024" opacity="0.65" />
+    <path d="M51 236 L88 227 L91 243 C91 245, 90 246.5, 88 247 L56 254 C54 254.5, 52 253, 51.5 251 Z" fill="#282b30" stroke="#121417" stroke-width="2.8" stroke-linejoin="round" />
+    <path d="M55 240 L84 233" fill="none" stroke="#454a52" stroke-width="2" stroke-linecap="round" />
+    <circle cx="59.5" cy="246" r="3" fill="url(#metalZip)" stroke="#121417" stroke-width="1.4" />
+
+    
+    <path d="M212 42 C248 56, 272 106, 282 168 C286 194, 282 220, 264 238 L228 232 C236 210, 236 185, 232 158 C228 126, 222 92, 210 62 Z" fill="url(#leatherBase)" stroke="#121417" stroke-width="3" stroke-linejoin="round" />
+    <path d="M252 82 Q238 90 228 106" fill="none" stroke="#121417" stroke-width="2.5" />
+    <path d="M256 96 C268 120, 276 150, 277 178 C271 170, 264 164, 255 162 C258 142, 254 118, 244 100 Z" fill="#464b53" opacity="0.7" />
+    <path d="M274 184 C266 176, 254 174, 242 180 C252 188, 264 196, 268 210 C275 202, 277 192, 274 184 Z" fill="#525861" opacity="0.6" />
+    <path d="M262 148 Q248 134 234 144 Q246 152 258 162 Z" fill="#1e2024" opacity="0.65" />
+    <path d="M268 204 Q252 190 237 200 Q248 212 260 226 Z" fill="#1e2024" opacity="0.65" />
+    <path d="M269 236 L232 227 L229 243 C229 245, 230 246.5, 232 247 L264 254 C266 254.5, 268 253, 268.5 251 Z" fill="#282b30" stroke="#121417" stroke-width="2.8" stroke-linejoin="round" />
+    <path d="M265 240 L236 233" fill="none" stroke="#454a52" stroke-width="2" stroke-linecap="round" />
+    <circle cx="260.5" cy="246" r="3" fill="url(#metalZip)" stroke="#121417" stroke-width="1.4" />
+
+    
+    <path d="M110 40 C98 54, 90 100, 86 164 C84 192, 87 212, 95 224 L147 224 L147 88 C147 72, 139 58, 129 48 Z" fill="url(#leatherBase)" stroke="#121417" stroke-width="3" stroke-linejoin="round" />
+    <path d="M106 72 C100 102, 96 135, 98 164 C104 156, 108 148, 111 140 C109 116, 110 92, 114 76 Z" fill="#525861" opacity="0.55" />
+    <path d="M126 66 C132 76, 138 92, 139 112 C133 100, 126 88, 121 76 Z" fill="#464b53" opacity="0.5" />
+    <path d="M116 144 C122 162, 126 184, 126 216 L112 216 C114 192, 115 168, 116 144 Z" fill="#1d1f23" opacity="0.6" />
+    <path d="M101 154 L110 155 L106 206 L97 205 Z" fill="#2c2f34" stroke="#121417" stroke-width="2.4" stroke-linejoin="round" />
+    <line x1="103" y1="158" x2="99.5" y2="201" stroke="#454a52" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M95 224 L147 224 L147 244 L103 243 C98 243, 96 239, 95 234 Z" fill="#24272c" stroke="#121417" stroke-width="2.8" stroke-linejoin="round" />
+    <g stroke="#121417" stroke-width="1.6">
+      <line x1="101" y1="225" x2="102" y2="241" />
+      <line x1="106" y1="225" x2="107" y2="241" />
+      <line x1="111" y1="225" x2="112" y2="241" />
+      <line x1="116" y1="225" x2="117" y2="241" />
+      <line x1="121" y1="225" x2="122" y2="241" />
+      <line x1="126" y1="225" x2="127" y2="241" />
+    </g>
+    <line x1="97" y1="234" x2="130" y2="234" stroke="#121417" stroke-width="1.5" />
+    <rect x="130" y="224" width="17" height="20" fill="#2c2f34" stroke="#121417" stroke-width="2.4" />
+
+    
+    <path d="M210 40 C222 54, 230 100, 234 164 C236 192, 233 212, 225 224 L173 224 L173 88 C173 72, 181 58, 191 48 Z" fill="url(#leatherBase)" stroke="#121417" stroke-width="3" stroke-linejoin="round" />
+    <path d="M214 72 C220 102, 224 135, 222 164 C216 156, 212 148, 209 140 C211 116, 210 92, 206 76 Z" fill="#525861" opacity="0.55" />
+    <path d="M194 66 C188 76, 182 92, 181 112 C187 100, 194 88, 199 76 Z" fill="#464b53" opacity="0.5" />
+    <path d="M204 144 C198 162, 194 184, 194 216 L208 216 C206 192, 205 168, 204 144 Z" fill="#1d1f23" opacity="0.6" />
+    <path d="M219 154 L210 155 L214 206 L223 205 Z" fill="#2c2f34" stroke="#121417" stroke-width="2.4" stroke-linejoin="round" />
+    <line x1="217" y1="158" x2="220.5" y2="201" stroke="#454a52" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M225 224 L173 224 L173 244 L217 243 C222 243, 224 239, 225 234 Z" fill="#24272c" stroke="#121417" stroke-width="2.8" stroke-linejoin="round" />
+    <g stroke="#121417" stroke-width="1.6">
+      <line x1="219" y1="225" x2="218" y2="241" />
+      <line x1="214" y1="225" x2="213" y2="241" />
+      <line x1="209" y1="225" x2="208" y2="241" />
+      <line x1="204" y1="225" x2="203" y2="241" />
+      <line x1="199" y1="225" x2="198" y2="241" />
+      <line x1="194" y1="225" x2="193" y2="241" />
+    </g>
+    <line x1="223" y1="234" x2="190" y2="234" stroke="#121417" stroke-width="1.5" />
+    <rect x="173" y="224" width="17" height="20" fill="#2c2f34" stroke="#121417" stroke-width="2.4" />
+
+    
+    <path d="M133 56 C141 66, 146 78, 146 92 L146 242" fill="none" stroke="url(#metalZip)" stroke-width="3.2" stroke-dasharray="2.5 2" />
+    <path d="M187 56 C179 66, 174 78, 174 92 L174 242" fill="none" stroke="url(#metalZip)" stroke-width="3.2" stroke-dasharray="2.5 2" />
+
+    
+    <g transform="translate(174, 240)">
+      <rect x="-3" y="-3" width="6" height="8" rx="1.5" fill="url(#metalZip)" stroke="#121417" stroke-width="1.5" />
+      <path d="M-2 4 L2 4 L3 14 C3 15.5, 1.8 16.5, 0 16.5 C-1.8 16.5, -3 15.5, -3 14 Z" fill="url(#metalZip)" stroke="#121417" stroke-width="1.5" />
+      <circle cx="0" cy="12" r="1.2" fill="#2a2d32" />
+    </g>
+
+    
+    <path d="M126 16 L108 32 L102 68 L134 55 L132 34 Z" fill="#2e3238" stroke="#121417" stroke-width="3" stroke-linejoin="round" />
+    <path d="M111 35 L107 62 L127 53" fill="none" stroke="#1e2024" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M113 28 L124 22 L124 44 L109 56 Z" fill="#4f555f" opacity="0.55" />
+
+    
+    <path d="M194 16 L212 32 L218 68 L186 55 L188 34 Z" fill="#2e3238" stroke="#121417" stroke-width="3" stroke-linejoin="round" />
+    <path d="M209 35 L213 62 L193 53" fill="none" stroke="#1e2024" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M207 28 L196 22 L196 44 L211 56 Z" fill="#4f555f" opacity="0.55" />
+
+    
+    <path d="M125 16 Q160 22 195 16" fill="none" stroke="#121417" stroke-width="3.2" stroke-linecap="round" />
+  </g>
+</svg>

@@ -1,23 +1,7 @@
 ---
 // Artesanos.astro · Sección «Nuestros artesanos»
-// Muestra 3 talleres artesanales del Austro desde un arreglo local.
-const talleres = [
-  {
-    nombre: "Memoria del Barro",
-    ciudad: "Cuenca",
-    especialidad: "Cerámica utilitaria y decorativa vidriada al horno",
-  },
-  {
-    nombre: "Hilo de Plata",
-    ciudad: "Chordeleg",
-    especialidad: "Joyería fina en plata y oro con hilos entrelazados",
-  },
-  {
-    nombre: "Tejido de Agua y Sol",
-    ciudad: "Sígsig",
-    especialidad: "Sombreros de paja toquilla tejidos a mano",
-  },
-];
+// Lee los talleres desde src/data/artesanos.js y enlaza a su página dinámica.
+import { artesanos } from "../../data/artesanos.js";
 ---
 
 <section class="seccion caja-artesanos" id="artesanos">
@@ -29,8 +13,8 @@ const talleres = [
 
   <div class="grilla-talleres">
     {
-      talleres.map((taller) => (
-        <article class="tarjeta-taller">
+      artesanos.map((taller) => (
+        <a href={`/artesano/${taller.slug}`} class="tarjeta-taller">
           <div class="top-taller">
             <span class="ciudad-badge">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -42,7 +26,8 @@ const talleres = [
           </div>
           <h3>{taller.nombre}</h3>
           <p class="especialidad">{taller.especialidad}</p>
-        </article>
+          <span class="ver-mas">Ver taller →</span>
+        </a>
       ))
     }
   </div>
@@ -100,6 +85,8 @@ const talleres = [
     display: flex;
     flex-direction: column;
     gap: 10px;
+    text-decoration: none;
+    color: inherit;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
@@ -130,6 +117,14 @@ const talleres = [
     margin: 0;
     font-size: 0.92rem;
     color: var(--suave);
+    flex-grow: 1;
+  }
+
+  .ver-mas {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--principal);
+    margin-top: 4px;
   }
 
   @media (max-width: 850px) {

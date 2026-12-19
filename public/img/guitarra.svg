@@ -1,11 +1,69 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="100%" height="100%">
+  <defs>
+    
+    <linearGradient id="bodyTopGrad" x1="15%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#C8723D" />
+      <stop offset="55%" stop-color="#B86432" />
+      <stop offset="100%" stop-color="#9E5225" />
+    </linearGradient>
+
+    <linearGradient id="sideRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9E5225" />
+      <stop offset="55%" stop-color="#6E3A1C" />
+      <stop offset="100%" stop-color="#4E2B18" />
+    </linearGradient>
+
+    <linearGradient id="neckGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5E351F" />
+      <stop offset="65%" stop-color="#4E2B18" />
+      <stop offset="100%" stop-color="#3A1E10" />
+    </linearGradient>
+
+    <radialGradient id="holeDepthGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#4E2B18" />
+      <stop offset="65%" stop-color="#3A1E10" />
+      <stop offset="100%" stop-color="#221008" />
+    </radialGradient>
+  </defs>
+
   
   <rect width="240" height="280" fill="#F2E7D5" />
 
   
-  <g transform="translate(120, 140) scale(0.76) translate(-120, -120)">
+  <ellipse cx="130" cy="240" rx="44" ry="8" fill="#4E2B18" opacity="0.16" />
+
+  
+  <g transform="translate(120, 140) rotate(5) scale(0.76) translate(-120, -120)">
     
-    <path d="M 110 22 L 130 22 L 132 42 L 108 42 Z" fill="#4E2B18" />
+    <g transform="translate(13, 4)">
+      <path d="M 120 104 
+               C 144 104, 156 120, 154 136 
+               C 152 145, 145 149, 145 153 
+               C 145 157, 166 164, 166 188 
+               C 166 208, 146 220, 120 220 
+               C 94 220, 74 208, 74 188 
+               C 74 164, 95 157, 95 153 
+               C 95 149, 88 145, 86 136 
+               C 84 120, 96 104, 120 104 Z" fill="url(#sideRimGrad)" />
+      
+      <path d="M 120 104 
+               C 144 104, 156 120, 154 136 
+               C 152 145, 145 149, 145 153 
+               C 145 157, 166 164, 166 188 
+               C 166 208, 146 220, 120 220 
+               C 94 220, 74 208, 74 188" fill="none" stroke="#3A1E10" stroke-width="1.3" opacity="0.55" />
+    </g>
+
+    
+    <path d="M 127 43 L 134 45 L 134 114 L 127 112 Z" fill="#3A1E10" opacity="0.75" />
+    <path d="M 130 22 L 137 25 L 139 44 L 132 42 Z" fill="#3A1E10" opacity="0.75" />
+
+    
+    <path d="M 126 104 L 139 108 L 137 124 L 124 120 Z" fill="#4E2B18" />
+
+    
+    <path d="M 110 22 L 130 22 L 132 42 L 108 42 Z" fill="url(#neckGrad)" />
+
     
     <g fill="#3A1E10">
       <rect x="103" y="25" width="5" height="3" rx="1" />
@@ -17,7 +75,14 @@
     </g>
 
     
-    <rect x="113" y="42" width="14" height="76" fill="#4E2B18" />
+    <g fill="#EADBC0" opacity="0.35">
+      <rect x="133" y="25.5" width="3" height="1" rx="0.5" />
+      <rect x="133" y="31.5" width="3" height="1" rx="0.5" />
+      <rect x="133" y="37.5" width="3" height="1" rx="0.5" />
+    </g>
+
+    
+    <rect x="113" y="42" width="14" height="76" fill="url(#neckGrad)" />
     <rect x="112" y="41" width="16" height="3" rx="1" fill="#E8DEC8" />
 
     
@@ -38,7 +103,7 @@
              C 94 220, 74 208, 74 188 
              C 74 164, 95 157, 95 153 
              C 95 149, 88 145, 86 136 
-             C 84 120, 96 104, 120 104 Z" fill="#B86432" />
+             C 84 120, 96 104, 120 104 Z" fill="url(#bodyTopGrad)" />
 
     
     <path d="M 120 104 
@@ -49,14 +114,18 @@
              L 120 104 Z" fill="#9E5225" opacity="0.45" />
 
     
+    <path d="M 94 124 C 89 145, 85 178, 92 204" fill="none" stroke="#F2E7D5" stroke-width="4" stroke-linecap="round" opacity="0.14" />
+
+    
     <circle cx="120" cy="144" r="20" fill="none" stroke="#DDA033" stroke-width="2.5" />
     <circle cx="120" cy="144" r="17" fill="none" stroke="#4E2B18" stroke-width="1.2" />
 
     
-    <circle cx="120" cy="144" r="14.5" fill="#3A1E10" />
+    <circle cx="120" cy="144" r="14.5" fill="url(#holeDepthGrad)" />
 
     
     <rect x="98" y="191" width="44" height="10" rx="2.5" fill="#4E2B18" />
+    <path d="M 100 201 L 140 201 L 138 204 L 102 204 Z" fill="#3A1E10" opacity="0.6" />
     <rect x="102" y="193" width="36" height="2" rx="1" fill="#F2E7D5" />
 
     

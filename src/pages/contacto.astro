@@ -1,9 +1,12 @@
 ---
 // contacto.astro · Página de contacto → ruta "/contacto"
 import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
 ---
 
 <Layout titulo="Contacto" descripcion="Escríbenos o visítanos en Tienda Austro">
+  <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Contacto" }]} />
+
   <div class="contacto-layout">
     <header class="titulo-contacto">
       <h1>Contacto</h1>
@@ -116,7 +119,6 @@ import Layout from "../layouts/Layout.astro";
 </script>
 
 <style>
-  
   .contacto-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
@@ -205,6 +207,12 @@ import Layout from "../layouts/Layout.astro";
     border: 1px solid rgba(46, 42, 38, 0.2);
     background: var(--fondo);
     color: var(--texto);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+    max-height: 360px;
   }
 
   input:focus,

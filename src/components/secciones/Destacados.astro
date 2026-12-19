@@ -2,7 +2,7 @@
 import ProductCard from "../ProductCard.astro";
 import { productos } from "../../data/productos.js";
 
-const destacados = productos.slice(0, 4);
+const destacados = productos.filter((p) => p.destacado);
 ---
 
 <section class="seccion caja-destacados" id="destacados">
